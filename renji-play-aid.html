@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
 <style>
-/* Layout: sticky ink header + tabs; single 860px column of paper "folios"; 間 watermark behind everything. */
+/* Layout: masthead + pinned kanji tab bar; single 860px column; 間 watermark behind everything. Sumi & Shu overrides at the end. */
 :root{
   --paper:#f0ead8;
   --paper-hi:#f7f2e4;
@@ -309,6 +309,203 @@ td.z{color:var(--ok)} td.m{color:var(--warn)} td.h{color:var(--blood)}
 .tilt b{font-size:18px}
 .tilt.locked{border-style:dashed;border-color:var(--rule-strong);color:var(--ink-faint)}
 
+
+/* =====================================================================
+   SUMI & SHU (墨と朱) · ink on paper, one vermilion accent, ofuda strips
+   Layout: header scrolls away, kanji tab bar stays pinned; Sheet opens with
+   what changes every turn, then a 間 pause, then the reference.
+   ===================================================================== */
+:root{
+  --shu:#b0362a;
+  --shu-wash:rgba(176,54,42,.08);
+  --strip-ink:#f3ead6;
+  --f-mincho:'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',Georgia,serif;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+
+/* masthead */
+.masthead{position:relative;z-index:2;background:transparent;border:none;padding-top:env(safe-area-inset-top,0px)}
+.masthead .head-inner{max-width:860px;margin:0 auto;padding-block:22px 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.id-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:nowrap}
+.id-text{min-width:0}
+.name{font-family:var(--f-mincho);font-weight:800;font-size:38px;line-height:1;letter-spacing:.01em}
+.shadow{font-family:var(--f-display);font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-soft);margin-top:8px}
+.shadow span{font-family:var(--f-mincho);font-weight:800;letter-spacing:.1em;margin-left:4px}
+.lineage{font-style:italic;color:var(--ink-soft);font-size:14.5px;margin-top:6px}
+.seal{flex:none;width:60px;height:60px;background:var(--shu);color:#f6eedd;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-family:var(--f-mincho);font-weight:800;font-size:21px;letter-spacing:3px;border-radius:5px;transform:rotate(3deg);box-shadow:inset 0 0 0 3px var(--shu),inset 0 0 0 4.5px rgba(246,238,221,.55);margin-top:2px;user-select:none}
+.vit{display:grid;grid-template-columns:repeat(5,1fr);margin-top:18px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule-strong)}
+.vit>div{padding:8px 2px 7px;text-align:center;border-right:1px solid var(--rule);min-width:0}
+.vit>div:last-child{border-right:none}
+.vit b{display:block;font-family:var(--f-mincho);font-weight:800;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.vit span{display:block;font-family:var(--f-display);font-weight:600;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px}
+#hdr-wound-wrap.hurt b{color:var(--blood)}
+
+/* kanji tab bar */
+.tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(240,234,216,.97);border-bottom:1px solid var(--rule-strong);margin-top:6px;overflow:visible}
+.tabs-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;border-bottom:2px solid transparent;color:var(--ink-faint);min-width:0}
+.tab .tk{font-family:var(--f-mincho);font-weight:800;font-size:20px;line-height:1;letter-spacing:0}
+.tab .tl{font-family:var(--f-display);font-weight:600;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--shu)}
+.tab[aria-selected="true"] .tk{color:var(--shu)}
+
+/* section heads with a kanji */
+.sk{font-style:normal;font-family:var(--f-mincho);font-weight:800;letter-spacing:0;text-transform:none;line-height:1;color:var(--ink)}
+.sec-h{align-items:center}
+.sec-h .sk{font-size:23px;margin-right:2px}
+.label .sk{font-size:19px;margin-right:8px;vertical-align:-3px}
+.track-head{align-items:center}
+
+/* paper cards: an ink rule on top instead of a box */
+.folio{background:rgba(247,242,228,.72);border:none;border-top:2px solid var(--ink);padding:14px 16px 16px}
+.folio.vice{border-top-color:var(--ink-faint)}
+.stat{background:rgba(247,242,228,.72);border:none;border-top:1px solid var(--rule-strong)}
+.stat input,.stat-fixed{font-family:var(--f-mincho);font-weight:800;font-size:28px}
+.track-val{font-family:var(--f-mincho);font-weight:800;font-size:22px}
+.track-val span{font-family:var(--f-body);font-weight:400;font-style:italic;font-size:13.5px}
+.note{background:rgba(44,36,32,.04)}
+.spell-name{font-family:var(--f-mincho);font-weight:800;font-size:21px;letter-spacing:.01em}
+
+/* the 間 pause between "at the table" and "reference" */
+.ma-div{display:flex;align-items:center;gap:16px;color:var(--ink-faint);margin-block:6px}
+.ma-div::before,.ma-div::after{content:"";flex:1;height:1px;background:var(--rule-strong)}
+.ma-div span{font-family:var(--f-mincho);font-weight:800;font-size:26px;color:var(--ink);opacity:.55}
+
+/* brush-dab dots */
+.dot{border:none;background:var(--ink);width:26px;height:26px;border-radius:48% 52% 45% 55%/55% 45% 52% 48%}
+.dot:nth-child(2n){border-radius:55% 45% 50% 50%/45% 55% 48% 52%}
+.dot:nth-child(3n){border-radius:50% 50% 56% 44%/50% 46% 54% 50%}
+.dot.spent{background:transparent;opacity:1;box-shadow:inset 0 0 0 1.5px rgba(44,36,32,.35)}
+.pip{width:16px;height:16px;border-radius:48% 52% 45% 55%/55% 45% 52% 48%}
+.pip.empty{border:none;box-shadow:inset 0 0 0 1px rgba(44,36,32,.35)}
+.box{border-radius:2px}
+
+/* buttons */
+.btn{background:transparent}
+.btn:hover{background:rgba(44,36,32,.06)}
+
+/* combat block */
+#combat{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+#combat .combat-row{border-bottom:1px solid var(--rule)}
+.combat-row .big{font-family:var(--f-mincho);font-weight:800;font-size:24px}
+@media(max-width:620px){#combat{grid-template-columns:1fr}}
+
+/* attributes: three columns that stack on a phone */
+.attr-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0 26px}
+.attr-col{min-width:0}
+.ag-h{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:600;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.ag-h .sk{font-size:18px}
+.attr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.attr .an{display:flex;flex-direction:column;line-height:1.15}
+.attr .an em{font-style:italic;font-size:11.5px;color:var(--ink-faint)}
+.attr .an span{font-size:16px}
+@media(max-width:620px){.attr-cols{grid-template-columns:1fr;gap:18px}}
+
+/* arcana rows */
+.arc-row{background:rgba(247,242,228,.72);border:none;border-left:4px solid var(--c);border-bottom:1px solid var(--rule)}
+.arc-name{display:flex;align-items:center;gap:10px}
+.arc-name .sk{font-size:20px;color:var(--c)}
+
+/* merits in two columns on wide screens */
+.folio.merits{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.merit-col{min-width:0}
+.merit-col .merit-h:first-child{margin-top:0}
+@media(max-width:620px){.folio.merits{grid-template-columns:1fr}.merit-col+.merit-col{margin-top:10px}}
+
+/* tags: neutral ink, vermilion only for cost */
+.tag,.tag.time,.tag.spirit,.tag.matter{background:transparent;color:var(--ink-soft);border-color:var(--rule-strong)}
+.tag.cost{color:var(--shu);border-color:rgba(176,54,42,.5);background:transparent}
+.tag.ruling{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tag.inferior{color:var(--blood);border-color:rgba(125,28,28,.4)}
+
+/* OFUDA spell strips */
+.spell.ofuda{display:grid;grid-template-columns:50px 1fr;background:rgba(247,242,228,.72);border:none;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.ofuda .strip{background:var(--c);color:var(--strip-ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.ofuda .strip .v{writing-mode:vertical-rl;font-family:var(--f-mincho);font-weight:800;font-size:23px;letter-spacing:7px;line-height:1}
+.ofuda .strip .stamp{width:30px;height:30px;flex:none;background:var(--shu);color:#f6eedd;font-family:var(--f-mincho);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;border-radius:3px;box-shadow:inset 0 0 0 2px var(--shu),inset 0 0 0 3px rgba(246,238,221,.5)}
+.ofuda .o-body{min-width:0}
+.ofuda .spell-top{padding:14px 16px 12px;gap:8px}
+.ofuda .spell-arc{color:var(--c)}
+.jp{font-family:var(--f-mincho);font-size:13px;color:var(--ink-soft);margin-top:-4px}
+.pool-row{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:2px}
+.pool-row .bigd{font-family:var(--f-mincho);font-weight:800;font-size:50px;line-height:.85;text-align:center;min-width:46px}
+.pool-row .bigd small{display:block;font-family:var(--f-display);font-weight:600;font-size:8.5px;letter-spacing:.16em;color:var(--ink-soft);margin-top:6px}
+.pool-row .eq{font-size:14.5px;line-height:1.5;color:var(--ink-soft);min-width:0}
+.pool-row .eq b{color:var(--ink);font-weight:600}
+.ofuda details.fold>summary{padding:10px 16px}
+.ofuda .fold-body{padding:2px 16px 16px}
+.ofuda.mini .spell-top{gap:6px}
+.ofuda.mini .spell-name{font-size:18px}
+.ofuda.mini .strip .v{font-size:20px;letter-spacing:5px}
+.ofuda.mini .strip{padding-top:14px}
+
+/* planner result: ink block keeps, accent the dice cell */
+.res-cell.main{background:var(--ink)}
+.res-cell .v{font-family:var(--f-mincho);font-weight:800}
+
+/* other tabs */
+.step-n{font-family:var(--f-mincho);font-weight:800;font-size:17px}
+.nim-title{font-family:var(--f-mincho);font-weight:800;font-size:28px}
+.nimbus{background:rgba(247,242,228,.72);border:none;border-top:2px solid var(--ink)}
+.armor-card{background:rgba(247,242,228,.72);border:none;border-top:4px solid var(--c);border-bottom:1px solid var(--rule)}
+.armor-card .an{font-family:var(--f-mincho);font-weight:800;font-size:17px}
+.empty-card{background:transparent}
+.method{background:rgba(247,242,228,.72);border:none;border-top:1px solid var(--ink)}
+.tabbar{display:block}
+.concept{font-family:var(--f-display);font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--shu);margin-top:5px}
+@media(max-width:460px){.ln-name{display:none}.name{font-size:34px}}
+.tab{background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap}
+
+
+/* GRIMOIRE */
+.gfilters{display:flex;flex-direction:column;gap:8px;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--tabh,54px) - 1px);z-index:20;background:rgba(240,234,216,.97);padding-block:8px;border-bottom:1px solid var(--rule)}
+.gchips{display:flex;flex-wrap:wrap;gap:6px}
+.gchip{font:inherit;font-family:var(--f-display);font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border:1px solid var(--rule-strong);background:transparent;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.gchip .sk{font-size:15px;color:var(--c,var(--ink))}
+.gchip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.gchip[aria-pressed="true"] .sk{color:var(--paper)}
+.gsearch{font:inherit;font-size:15.5px;padding:8px 12px;border:1px solid var(--rule-strong);background:var(--paper-hi);color:var(--ink);width:100%;border-radius:0}
+.glist{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.gcard .strip{justify-content:flex-start;gap:10px}
+.gcard .strip .v{writing-mode:horizontal-tb;font-size:24px;letter-spacing:0}
+.gcard .strip .lv{writing-mode:vertical-rl;font-size:11px;letter-spacing:4px;opacity:.85}
+.g-stats{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--ink-soft)}
+.g-stats b{font-family:var(--f-mincho);font-weight:800;font-size:17px;color:var(--ink)}
+.g-stats .g-cost{color:var(--shu)}
+.g-stats .g-rote{color:var(--paper);background:var(--ink);padding:0 8px;font-family:var(--f-display);font-size:10px;letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center}
+.g-sum{font-size:15.5px;line-height:1.6;max-width:68ch}
+.gcard .reach-list{margin-top:0}
+.reach-list .locked{opacity:.45}
+.reach-list em{font-style:italic;font-size:13px}
+.g-sk{font-size:12.5px;font-style:italic;color:var(--ink-faint)}
+
+/* MERITS */
+.mcard.wide{grid-column:1/-1}
+.gt{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
+.gt>div{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.55}
+.gt>div>div{min-width:0}
+.gt-d{font-size:12px;letter-spacing:1px;color:var(--ink);padding-top:3px;white-space:nowrap}
+.gt-n{display:block;font-size:13px;font-style:italic;color:var(--ink-faint);margin-top:3px}
+@media(max-width:460px){.gt>div{grid-template-columns:48px 1fr;gap:8px}.gt-d{font-size:10px}}
+
+.mlist{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.mlist{grid-template-columns:1fr}}
+.mcard{background:rgba(247,242,228,.72);border-top:2px solid var(--ink);padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.mcard.flaw{border-top-color:var(--blood)}
+.mhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mname{font-family:var(--f-mincho);font-weight:800;font-size:19px;line-height:1.2}
+.mdots{letter-spacing:2px;white-space:nowrap}
+.mcard.flaw .mdots{color:var(--blood)}
+.mmeta{font-family:var(--f-display);font-weight:600;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.mcard p{font-size:15px;line-height:1.55}
+.mcard p b{font-weight:600}
+.mtodo{font-style:italic;color:var(--shu);border-left:2px solid var(--shu);padding-left:10px}
+.mtable{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:14px;padding:8px 10px;background:rgba(44,36,32,.04)}
+.mtable span{color:var(--ink-soft)}
+.blank{border-bottom:1px dashed var(--rule-strong);padding:0 4px;color:var(--ink-faint)}
+.armor-card{cursor:default}
+@media(max-width:460px){.tab .tl{font-size:8.5px;letter-spacing:.08em}.tab .tk{font-size:19px}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -320,211 +517,231 @@ td.z{color:var(--ok)} td.m{color:var(--warn)} td.h{color:var(--blood)}
 </svg>
 <div class="watermark" aria-hidden="true">間</div>
 
-<header>
+<header class="masthead">
   <div class="head-inner">
     <div class="id-row">
-      <div>
-        <div class="name">Renji<small>Reiki</small></div>
-        <div class="lineage">Renji Nomura · Obrimos · Adamantine Arrow · Talon · Fortitude / Glumness</div>
+      <div class="id-text">
+        <div class="name">Renji</div>
+        <div class="shadow">Reiki <span>霊鬼</span></div>
+        <div class="lineage"><span class="ln-name">Renji Nomura · </span>Thyrsus · Adamantine Arrow · Talon</div>
+        <div class="concept">SadBoy Urban Samurai</div>
       </div>
-      <div class="vitals-mini" aria-label="Quick status">
-        <span class="vm">Gnosis <b>1</b></span>
-        <span class="vm">Wisdom <b>7</b></span>
-        <span class="vm">Mana <b id="hdr-mana">10</b>/10</span>
-        <span class="vm">WP <b id="hdr-wp">–</b></span>
-        <span class="vm" id="hdr-wound-wrap">Wounds <b id="hdr-wound">0</b></span>
-      </div>
+      <div class="seal" role="img" aria-label="Seal: 霊鬼, Reiki">霊鬼</div>
     </div>
-    <nav role="tablist" aria-label="Sections">
-      <button class="tab" role="tab" id="tab-sheet" aria-controls="p-sheet" aria-selected="true" data-tab="sheet">Sheet</button>
-      <button class="tab" role="tab" id="tab-spells" aria-controls="p-spells" aria-selected="false" data-tab="spells">Spells</button>
-      <button class="tab" role="tab" id="tab-cast" aria-controls="p-cast" aria-selected="false" data-tab="cast">How to Cast</button>
-      <button class="tab" role="tab" id="tab-attain" aria-controls="p-attain" aria-selected="false" data-tab="attain">Attainments</button>
-      <button class="tab" role="tab" id="tab-nimbus" aria-controls="p-nimbus" aria-selected="false" data-tab="nimbus">Nimbus</button>
-    </nav>
+    <div class="vit" aria-label="Arcana and core traits">
+      <div><b style="color:var(--time)">3</b><span>時 Time</span></div>
+      <div><b style="color:var(--spirit)">2</b><span>霊 Spirit</span></div>
+      <div><b style="color:var(--matter)">2</b><span>物 Matter</span></div>
+      <div><b>1</b><span>Gnosis</span></div>
+      <div><b>7</b><span>Wisdom</span></div>
+    </div></div>
   </div>
 </header>
+<nav class="tabbar" role="tablist" aria-label="Sections">
+  <div class="tabs-inner">
+    <button class="tab" role="tab" id="tab-spells" aria-controls="p-spells" aria-selected="true" data-tab="spells"><span class="tk">術</span><span class="tl">Rotes</span></button>
+    <button class="tab" role="tab" id="tab-grim" aria-controls="p-grim" aria-selected="false" data-tab="grim"><span class="tk">書</span><span class="tl">Grimoire</span></button>
+    <button class="tab" role="tab" id="tab-merits" aria-controls="p-merits" aria-selected="false" data-tab="merits"><span class="tk">徳</span><span class="tl">Merits</span></button>
+    <button class="tab" role="tab" id="tab-cast" aria-controls="p-cast" aria-selected="false" data-tab="cast"><span class="tk">法</span><span class="tl">Cast</span></button>
+    <button class="tab" role="tab" id="tab-attain" aria-controls="p-attain" aria-selected="false" data-tab="attain"><span class="tk">得</span><span class="tl">Attain</span></button>
+    <button class="tab" role="tab" id="tab-nimbus" aria-controls="p-nimbus" aria-selected="false" data-tab="nimbus"><span class="tk">墨</span><span class="tl">Nimbus</span></button>
+  </div>
+</nav>
 
 <main>
 
-<!-- ============ SHEET ============ -->
-<section class="panel" id="p-sheet" role="tabpanel" aria-labelledby="tab-sheet">
 
-  <div class="sec">
-    <div class="sec-h">Attributes <span class="aside">tap a dot to change</span></div>
-    <div class="attr-grid" id="attrs"></div>
-  </div>
-
-  <div class="sec">
-    <div class="sec-h">Traits <span class="aside">editable, saved in this browser</span></div>
-    <div class="grid3">
-      <label class="stat"><input type="number" min="0" max="20" id="st-health" placeholder="–" inputmode="numeric"><span class="label">Health</span><span class="formula">Stamina + 5</span></label>
-      <label class="stat"><input type="number" min="0" max="20" id="st-wp" placeholder="–" inputmode="numeric"><span class="label">Willpower</span><span class="formula">Resolve + Composure</span></label>
-      <label class="stat"><input type="number" min="0" max="30" id="st-speed" placeholder="–" inputmode="numeric"><span class="label">Speed</span><span class="formula">Str + Dex + 5</span></label>
-      <label class="stat"><input type="number" min="0" max="20" id="st-def" placeholder="–" inputmode="numeric"><span class="label">Defense</span><span class="formula">lower of Wits/Dex + Athletics</span></label>
-      <label class="stat"><input type="number" min="0" max="20" id="st-init" placeholder="–" inputmode="numeric"><span class="label">Initiative</span><span class="formula">Dex + Composure</span></label>
-      <div class="stat"><span class="track-val" style="font-size:24px">5</span><span class="label">Size</span><span class="formula">Armor: Kevlar vest 1/3</span></div>
-    </div>
-    <div class="mini-btns"><button class="btn ghost" id="recalc">Recalculate from attributes</button></div>
-    <p class="hint" id="recalc-hint">By the book: Health 9, Willpower 6, Speed 10, Defense 4, Initiative 4.</p>
-  </div>
-
-  <div class="grid2">
-    <div class="folio">
-      <div class="track-head"><span class="label">Health</span><span class="track-val" id="wound-label">–</span></div>
-      <div class="boxes pen" id="health-track"></div>
-      <p class="hint" style="margin-top:8px" id="health-hint">Tap a box to cycle: empty, bashing /, lethal X, aggravated ✱.</p>
-      <div class="mini-btns"><button class="btn ghost" id="health-clear">Heal all</button></div>
-    </div>
-    <div class="folio">
-      <div class="track-head"><span class="label">Willpower</span><span class="track-val" id="wp-label">–</span></div>
-      <div class="dots" id="wp-track"></div>
-      <p class="hint" style="margin-top:8px" id="wp-hint">Spend 1 for +3 dice, or +2 Defense/Resistance.</p>
-      <div class="mini-btns"><button class="btn ghost" id="wp-reset">Refill</button></div>
-    </div>
-  </div>
-
-  <div class="folio">
-    <div class="track-head"><span class="label">Mana</span><span class="track-val"><b id="mana-count">10</b> <span>/ 10 · spend 1 per turn</span></span></div>
-    <div class="dots" id="mana-track"></div>
-    <div class="mini-btns">
-      <button class="btn" id="mana-minus">Spend 1</button>
-      <button class="btn" id="mana-plus">Regain 1</button>
-      <button class="btn ghost" id="mana-reset">Refill</button>
-    </div>
-    <p class="hint" style="margin-top:8px">Regain: Oblation at his Hallow ●● (Gnosis + Composure) · Scouring your Pattern · Exceptional success can refund a spell's Mana +1.</p>
-  </div>
-
-  <div class="grid2">
-    <div class="folio">
-      <div class="track-head"><span class="label">Wisdom</span><span class="track-val">7 <span>/ 10 · Understanding</span></span></div>
-      <div class="dots" id="wis-pips" style="gap:5px"></div>
-      <p class="hint" style="margin-top:10px">Contain Paradox: roll <b>Wisdom (7)</b>. Each success cancels one Paradox success and deals 1 resistant Bashing. Leftover successes become a Paradox Condition.</p>
-    </div>
-    <div class="folio">
-      <div class="track-head"><span class="label">Active Spells</span><span class="track-val" id="slot-label">0 <span>/ 1 slot</span></span></div>
-      <div id="slots"></div>
-      <div class="mini-btns"><button class="btn ghost" id="slot-add">+ Add spell</button></div>
-      <p class="hint" style="margin-top:8px">Gnosis 1 = 1 slot. Casting with no free slot costs +1 Reach per spell already over. Cancel any of your spells reflexively.</p>
-    </div>
-  </div>
-
-  <div class="grid2">
-    <div class="folio" style="border-left:4px solid var(--ink)">
-      <div class="label">Virtue</div>
-      <div class="spell-name" style="margin:2px 0 4px">Fortitude</div>
-      <p style="font-size:15px">Strength of mind that enables one to endure adversity with courage.</p>
-      <p class="hint" style="margin-top:6px">Acting on it at real cost: regain <b>all</b> Willpower (once per chapter).</p>
-    </div>
-    <div class="folio" style="border-left:4px solid var(--ink-faint)">
-      <div class="label">Vice</div>
-      <div class="spell-name" style="margin:2px 0 4px">Glumness</div>
-      <p style="font-size:15px">Quietly melancholic or miserable; gloomy, ill-tempered.</p>
-      <p class="hint" style="margin-top:6px">Indulging it: regain <b>1</b> Willpower (once per scene).</p>
-    </div>
-  </div>
-
-  <div class="sec">
-    <div class="sec-h">Conditions &amp; Notes</div>
-    <textarea id="notes" placeholder="Conditions, Tilts, Beats, things the ST said… (saved)"></textarea>
-  </div>
-
-  <div class="sec">
-    <div class="sec-h">Arcana</div>
-    <div id="arcana"></div>
-    <div class="note" id="arc-note"></div>
-  </div>
-
-  <div class="sec">
-    <div class="sec-h">Skills <span class="aside">dots feed the Mudra in the spell planner</span></div>
-    <div class="folio"><div class="skill-cols" id="skills"></div></div>
-    <p class="hint">Rote Skills marked on Roll20: Athletics, Empathy, Intimidation. (Adamantine Arrow's book list is Athletics, Intimidation, Medicine.)</p>
-  </div>
-
-  <div class="grid2">
-    <div class="sec">
-      <div class="sec-h">Combat</div>
-      <div class="folio" id="combat"></div>
-    </div>
-    <div class="sec">
-      <div class="sec-h">Merits &amp; Flaws</div>
-      <div class="folio">
-        <div class="merit-h">Combat</div>
-        <div class="merit"><span>Guardian Training <small>Style merit</small></span><span class="d">●●●●●</span></div>
-        <div class="merit"><span>Quick Draw</span><span class="d">●<i>●●●●</i></span></div>
-        <div class="merit-h">Utility</div>
-        <div class="merit"><span>Quick Healer</span><span class="d">●●●●</span></div>
-        <div class="merit"><span>Iron Chin</span><span class="d">●●●●</span></div>
-        <div class="merit"><span>Striking Looks</span><span class="d">●●<i>●●</i></span></div>
-        <div class="merit-h">Resources</div>
-        <div class="merit"><span>Mentor</span><span class="d">●●●<i>●●</i></span></div>
-        <div class="merit"><span>Hallow</span><span class="d">●●<i>●●●</i></span></div>
-        <div class="merit"><span>Piggy Bank</span><span class="d">●</span></div>
-        <div class="merit-h">Other</div>
-        <div class="merit"><span>Area of Expertise <small>Weaponry</small></span><span class="d">●</span></div>
-        <div class="merit-h">Flaws</div>
-        <div class="merit flaw"><span>Bad Police Records <small>No fixed mechanic; the ST plays it out in game.</small></span><span class="d">●●</span></div>
-        <div class="merit flaw"><span>Low Self-Image <small><b>−3 to all skill rolls</b> when Renji believes the odds are against him or others expect him to fail (ST's call), on top of normal modifiers.</small></span><span class="d">●●</span></div>
-        <div class="merit flaw"><span>Colorblindness <small>Sees no color at all. <b>−2</b> on rolls that depend on telling colors apart (wires, liveries, signals, the red button).</small></span><span class="d">●</span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="sec">
-    <div class="sec-h">Tools</div>
-    <div class="note"><b>Dedicated Tool: the family katana.</b> Obrimos Path tools are steel, petrified wood, gold, perfected materials, double-edged swords, spears and noble weapons, so the katana works as a +1 Yantra and, as Dedicated Tool, takes −2 off any Paradox pool.</div>
-  </div>
-</section>
 
 <!-- ============ SPELLS ============ -->
 <section class="panel" id="p-spells" role="tabpanel" aria-labelledby="tab-spells" hidden>
-  <div class="note">Rote pool: <b>Gnosis 1 + Arcanum + Mudra (Rote Skill)</b>. Free Reach on a rote = <b>6 − spell level</b>, since a rote counts your Arcanum as 5. Open <b>Plan this cast</b> on any card to get the dice, Reach, Paradox and Mana before you roll.</div>
+  <div class="note">Rote pool: <b>Gnosis 1 + Arcanum + Mudra</b> (the rote's Skill dots, <b>+1 die</b> if it is one of your Order's Rote Skills: Athletics, Empathy, Intimidation). Free Reach on a rote = <b>6 − spell level</b>, since a rote counts your Arcanum as 5. Open <b>Plan this cast</b> on any card to get the dice, Reach, Paradox and Mana before you roll. Everything else he can cast improvised is in the <b>Grimoire</b> tab.</div>
 
   <div class="sec">
-    <div class="sec-h">Rotes</div>
+    <div class="sec-h"><i class="sk">術</i>Rotes</div>
     <div id="spell-list" style="display:flex;flex-direction:column;gap:14px"></div>
     <p class="hint">6 rote dots: Acceleration ●●● + Find the Balance ●● + Coaxing the Spirits ●.</p>
   </div>
 
   <div class="sec">
-    <div class="sec-h">Praxis</div>
+    <div class="sec-h"><i class="sk">型</i>Praxis</div>
     <div class="empty-card">
       <div class="t">Praxis · to be chosen</div>
       <p>One Praxis per dot of Gnosis. Pool is Gnosis + Arcanum with no Mudra, but <b>3 successes is Exceptional</b> and it never pays the Common Arcanum Mana. Which spell is Renji at his core?</p>
     </div>
   </div>
 
+</section>
+
+<!-- ============ GRIMOIRE ============ -->
+<section class="panel" id="p-grim" role="tabpanel" aria-labelledby="tab-grim" hidden>
+  <div class="note">Every spell Reiki can improvise at his current Arcana. Improvised pool is <b>Gnosis + Arcanum</b> with no Mudra: <b>Time 4 · Spirit 3 · Matter 3</b>. Free Reach = Arcanum − spell level + 1. A non-Ruling Arcanum costs <b>+1 Mana</b>. Rotes are marked with their rote dice. Ruling settings are at the bottom.</div>
+
   <div class="sec">
-    <div class="sec-h">Improvised favorites</div>
-    <p class="hint">No Mudra on improvised spells. Free Reach = Arcanum − level + 1. +1 Mana if the Arcanum isn't Ruling.</p>
-    <div class="grid2">
-      <div class="folio" style="border-left:4px solid var(--time)">
-        <div class="spell-title"><span class="spell-name" style="font-size:16px">Perfect Timing</span><span class="spell-arc" style="color:var(--time)">Time ●</span></div>
-        <p style="font-size:14.5px;margin-top:6px">Spend a turn still and without Defense planning; the next mundane instant action gets <b>+Potency</b> dice. Potency 3 is free.</p>
-        <p class="hint" style="margin-top:6px"><b>4 dice</b> · 3 free Reach · primary Duration (3 turns free)</p>
+    <div class="sec-h"><i class="sk">書</i>Grimoire <span class="aside" id="grim-count"></span></div>
+    <div class="gfilters">
+      <div class="gchips" role="group" aria-label="Arcanum">
+        <button class="gchip" type="button" data-garc="all">All</button>
+        <button class="gchip" type="button" data-garc="Time" style="--c:var(--time)"><i class="sk">時</i>Time</button>
+        <button class="gchip" type="button" data-garc="Spirit" style="--c:var(--spirit)"><i class="sk">霊</i>Spirit</button>
+        <button class="gchip" type="button" data-garc="Matter" style="--c:var(--matter)"><i class="sk">物</i>Matter</button>
       </div>
-      <div class="folio" style="border-left:4px solid var(--spirit)">
-        <div class="spell-title"><span class="spell-name" style="font-size:16px">Exorcist's Eye</span><span class="spell-arc" style="color:var(--spirit)">Spirit ●</span></div>
-        <p style="font-size:14.5px;margin-top:6px">See and speak with spirits in Twilight, objects and hosts. +1 Reach to look across the Gauntlet (Withstood by its Strength).</p>
-        <p class="hint" style="margin-top:6px"><b>3 dice</b> · 2 free Reach · primary Duration (2 turns free)</p>
+      <div class="gchips" role="group" aria-label="Level">
+        <button class="gchip" type="button" data-glvl="0">Any level</button>
+        <button class="gchip" type="button" data-glvl="1">●</button>
+        <button class="gchip" type="button" data-glvl="2">●●</button>
+        <button class="gchip" type="button" data-glvl="3">●●●</button>
+      </div>
+      <input class="gsearch" id="grim-q" type="search" placeholder="Search: spirit, camera, dodge, heal…" aria-label="Search spells">
+    </div>
+    <div id="grim-list" class="glist"></div>
+  </div>
+  <div class="sec">
+    <div class="sec-h"><i class="sk">理</i>Arcana <span class="aside">tap a tag to switch Ruling / Common</span></div>
+    <div id="arcana"></div>
+    <div class="note" id="arc-note"></div>
+  </div>
+
+</section>
+
+<!-- ============ MERITS ============ -->
+<section class="panel" id="p-merits" role="tabpanel" aria-labelledby="tab-merits" hidden>
+
+  <div class="sec">
+    <div class="sec-h"><i class="sk">徳</i>Merits <span class="aside">Dreadford rules, Hallow from MtAw 2e</span></div>
+    <div class="mlist">
+
+      <article class="mcard wide">
+        <div class="mhead"><span class="mname">Guardian Training</span><span class="mdots">●●●●●</span></div>
+        <div class="mmeta">Melee Style · Prerequisites Resolve ●●●, Stamina ●●●, Athletics ●● · Dreadford</div>
+        <p>Every level can be used in the same turn, but <b>not alongside any other Fighting Style</b>.</p>
+        <div class="gt">
+          <div><span class="gt-d">●</span><div><b>Strength Through Pain.</b> Wound penalties become bonuses: at −2 from wounds he gets <b>+2</b> to relevant pools.</div></div>
+          <div><span class="gt-d">●●</span><div><b>Beyond the Pale.</b> Filling his last Health box with lethal doesn't take him down, unless he has also taken aggravated damage equal to his Resolve (3).<span class="gt-n">Written for vampires ("torpor"); confirm with the ST how it reads for a mage.</span></div></div>
+          <div><span class="gt-d">●●●</span><div><b>Safeguard.</b> While his Defense is available, reflexively move up to his Speed (10 yards) to take an attack aimed at someone else. The attack rolls against his Defense (multiple-attacker penalties apply; useless at Defense 0) and he takes the damage.</div></div>
+          <div><span class="gt-d">●●●●</span><div><b>Expert's Defense.</b> On any turn he doesn't attack, he gains <b>armor 3</b> (his Brawl or Weaponry). And whenever an enemy deals him lethal or aggravated damage, an ally gains the <b>Inspired</b> Condition (once per ally per fight, serious fights only).</div></div>
+          <div><span class="gt-d">●●●●●</span><div><b>Action and Reaction.</b> When hit and damaged while he still has his instant action, spend <b>1 Willpower</b>: strike back using the attacker's successes instead of rolling. Ignores their Defense, uses his weapon's damage (katana +3), no targeted shots.</div></div>
+        </div>
+      </article>
+
+      <article class="mcard">
+        <div class="mhead"><span class="mname">Quick Draw</span><span class="mdots">●</span></div>
+        <div class="mmeta">Fighting · Weaponry: Katana · Dreadford</div>
+        <p>Drawing or sheathing the katana is a <b>reflexive action</b>, any time his Defense applies.</p>
+        <p class="hint">Prerequisites are Wits ●●● and a Specialty (Renji has Wits 2), so this rests on the ST's approval.</p>
+      </article>
+
+      <article class="mcard">
+        <div class="mhead"><span class="mname">Quick Healer</span><span class="mdots">●●●●</span></div>
+        <div class="mmeta">Human · Prerequisite Stamina ●●●● · Dreadford</div>
+        <p>He heals in <b>half the time</b> others do.</p>
+        <div class="mtable"><span>Bashing</span><b>1 per 8 minutes</b><span>Lethal</span><b>1 per day</b><span>Aggravated</span><b>1 per 4 days</b></div>
+      </article>
+
+      <article class="mcard">
+        <div class="mhead"><span class="mname">Iron Chin</span><span class="mdots">●●●●</span></div>
+        <div class="mmeta">Human · Prerequisites Resolve ●●●, Stamina ●●● · Dreadford</div>
+        <p>Pain and his own blood don't rattle him. At ●● no amount of bashing damage gives him <b>Beaten Down</b>; at ●●●● he <b>never suffers Beaten Down</b>, period.</p>
+      </article>
+
+      <article class="mcard">
+        <div class="mhead"><span class="mname">Striking Looks</span><span class="mdots">●●</span></div>
+        <div class="mmeta">Social · Dreadford</div>
+        <p><b>+2</b> on Social rolls his looks would influence: Expression, Intimidation, Persuasion, Subterfuge, as the ST sees fit.</p>
+        <p class="hint">Drawback: anyone trying to spot, notice or remember him gets the same +2, and he draws unwanted attention.</p>
+      </article>
+
+      <article class="mcard">
+        <div class="mhead"><span class="mname">Mentor</span><span class="mdots">●●●</span></div>
+        <div class="mmeta">Background · Dreadford</div>
+        <p>A <b>respected figure</b> (a powerful sorcerer, a scholar of the occult) who takes a personal interest in his growth. A Mentor <b>teaches</b> rather than intervenes: training, advanced magic, lore, rare grimoires and hidden places of power, and guidance through Awakened politics.</p>
+        <p>Big or time-consuming requests may need a roll to convince them. Lessons can come in stages, and many mentors set tests first. Abuse the relationship or fail spectacularly and they may walk away.</p>
+        <p class="hint">Unlocked option: <b>Silver Spoon</b> (●, needs Mentor ●●●) counts Mentor dots as extra Resources, in exchange for tasks the patron hands out.</p>
+        <p class="hint">Who: <span class="blank">not set yet</span> · what they want: <span class="blank">not set yet</span></p>
+      </article>
+
+      <article class="mcard">
+        <div class="mhead"><span class="mname">Hallow</span><span class="mdots">●●</span></div>
+        <div class="mmeta">Mage · MtAw 2e p. 101</div>
+        <p>A place where Mana seeps into the world: <b>2 Mana per day</b>. Unharvested Mana hardens into tass; after <b>6 tass</b> it goes dormant until harvested. Can be shared with the cabal.</p>
+        <p class="hint">Regain Mana here with Oblation: an hour of meditation, roll Gnosis + Composure.</p>
+      </article>
+
+      <article class="mcard">
+        <div class="mhead"><span class="mname">Piggy Bank</span><span class="mdots">●</span></div>
+        <div class="mmeta">Background (Resources) · Dreadford</div>
+        <p><b>Limited wealth:</b> small savings or a low-level income. Covers the basics, a modest rented apartment, a used car and a bit of spare cash for emergencies or small luxuries.</p>
+      </article>
+
+      <article class="mcard">
+        <div class="mhead"><span class="mname">Area of Expertise</span><span class="mdots">●</span></div>
+        <div class="mmeta">Mental · Prerequisites Resolve ●●, one Specialty · Dreadford</div>
+        <p>His <b>Weaponry: Katana</b> Specialty gives <b>+2</b> instead of +1. That's why the katana attack rolls 9 dice (Str 4 + Weaponry 3 + 2).</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><i class="sk">瑕</i>Flaws</div>
+    <div class="mlist">
+      <article class="mcard flaw">
+        <div class="mhead"><span class="mname">Low Self-Image</span><span class="mdots">●●</span></div>
+        <p><b>−3 to all skill rolls</b> when Renji believes the odds are against him or that others expect him to fail (ST's call), on top of normal modifiers.</p>
+      </article>
+      <article class="mcard flaw">
+        <div class="mhead"><span class="mname">Bad Police Records</span><span class="mdots">●●</span></div>
+        <p>No fixed mechanic; the ST plays it out in game.</p>
+      </article>
+      <article class="mcard flaw">
+        <div class="mhead"><span class="mname">Colorblindness</span><span class="mdots">●</span></div>
+        <p>Sees no color at all. <b>−2</b> on rolls that depend on telling colors apart: wires, liveries, signals, the red button.</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><i class="sk">技</i>Skills &amp; Specialties <span class="aside">feed the Mudra in the Rotes tab</span></div>
+    <div class="folio"><div class="skill-cols" id="skills"></div></div>
+    <p class="hint">Renji's Rote Skills, approved by the ST: <b>Athletics, Empathy, Intimidation</b>. A Mudra using one of them adds +1 die.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><i class="sk">心</i>Virtue &amp; Vice</div>
+    <div class="grid2">
+      <div class="folio">
+        <div class="label">Virtue</div>
+        <div class="spell-name" style="margin:2px 0 4px">Fortitude</div>
+        <p style="font-size:15px">Strength of mind that enables one to endure adversity with courage.</p>
+        <p class="hint" style="margin-top:6px">Acting on it at real cost: regain <b>all</b> Willpower (once per chapter).</p>
+      </div>
+      <div class="folio vice">
+        <div class="label">Vice</div>
+        <div class="spell-name" style="margin:2px 0 4px">Glumness</div>
+        <p style="font-size:15px">Quietly melancholic or miserable; gloomy, ill-tempered.</p>
+        <p class="hint" style="margin-top:6px">Indulging it: regain <b>1</b> Willpower (once per scene).</p>
       </div>
     </div>
-    <p class="hint">Mana shown assumes Time and Spirit are Ruling. Spirit Eyes (Attainments tab) already shows spirits in Spirit Sight without a spell.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><i class="sk">刀</i>Gear &amp; Tools</div>
+    <div class="note"><b>Family katana:</b> 9 dice (Str + Weaponry + Katana specialty), +3 lethal, Initiative −3, Str 3, Size 3. <b>Kevlar vest:</b> Armor 1/3.</div>
+    <div class="note">The katana is his <b>Dedicated Tool</b>. Thyrsus Path tools are wood, copper, stone and natural materials, with axes, slings and hunting weapons, so it doesn't count as a Path tool. It works through the Order: Adamantine Arrow tools favor the sword. As an <b>Order tool</b> it's a +1 Yantra, and as the Dedicated Tool it takes <b>−2 off any Paradox pool</b>.</div>
   </div>
 </section>
+
 
 <!-- ============ HOW TO CAST ============ -->
 <section class="panel" id="p-cast" role="tabpanel" aria-labelledby="tab-cast" hidden>
   <div class="note">At Gnosis 1: <b>Ritual interval 3 hours</b> · <b>2 Yantras max</b> · <b>1 Paradox die per Reach over free</b> · <b>1 Mana per turn</b> · <b>1 spell control slot</b>.</div>
 
   <div class="sec">
-    <div class="sec-h">Step by step</div>
+    <div class="sec-h"><i class="sk">法</i>Step by step</div>
     <div>
       <div class="step"><div class="step-n">1</div><div><div class="step-t">Choose the spell</div><div class="step-b">You need every Arcanum at the listed level. Renji reaches <b>Time ●●●</b>, <b>Spirit ●●</b>, <b>Matter ●●</b>. Base pool is Gnosis + the highest Arcanum in the spell.</div></div></div>
 
       <div class="step"><div class="step-n">2</div><div><div class="step-t">Choose how you cast it</div>
         <div class="methods">
-          <div class="method"><div class="t">Rote</div>Gnosis + Arcanum + <b>Mudra</b> (Rote Skill dots)<br>Free Reach: <b>6 − level</b><br>No Common/Inferior Mana</div>
+          <div class="method"><div class="t">Rote</div>Gnosis + Arcanum + <b>Mudra</b> (Skill dots, +1 if an Order Rote Skill)<br>Free Reach: <b>6 − level</b><br>No Common/Inferior Mana</div>
           <div class="method"><div class="t">Praxis</div>Gnosis + Arcanum<br>Free Reach: Arcanum − level + 1<br><b>Exceptional on 3</b> · no Common Mana</div>
           <div class="method"><div class="t">Improvised</div>Gnosis + Arcanum<br>Free Reach: Arcanum − level + 1<br><b>+1 Mana</b> if the Arcanum isn't Ruling</div>
         </div>
@@ -616,14 +833,17 @@ td.z{color:var(--ok)} td.m{color:var(--warn)} td.h{color:var(--blood)}
 <!-- ============ NIMBUS ============ -->
 <section class="panel" id="p-attain" role="tabpanel" aria-labelledby="tab-attain" hidden>
   <div class="sec">
-    <div class="sec-h">Mage Armor <span class="aside">1 Mana · lasts the scene · one at a time</span></div>
+    <div class="sec-h"><i class="sk">鎧</i>Mage Armor <span class="aside">1 Mana · lasts the scene · one at a time</span></div>
     <div class="note">Activate for <b>1 Mana</b>; it stays up for the scene even if Renji is knocked out (not if he dies). Only one Armor at a time; switching Arcanum is reflexive and costs another Mana.</div>
-    <div class="armor-grid" id="armor-grid"></div>
-    <div class="folio" id="armor-status"></div>
+    <div class="armor-grid">
+      <div class="armor-card" style="--c:var(--time)"><span class="ac">Time ●●● · best pick</span><span class="an">Time Armor</span><span class="ad"><b>+3 Defense</b> (4 → 7, Dodge 14; Dodge 20 with Acceleration Potency 3), and Defense works against firearms. After a successful Dodge, 1 Mana: the attacker loses 3 Initiative for the scene.</span></div>
+      <div class="armor-card" style="--c:var(--spirit)"><span class="ac">Spirit ●●</span><span class="an">Spirit Armor</span><span class="ad">Lethal damage from kinetic attacks (bullets, claws, blades) and from ephemeral beings becomes bashing, for <b>2 wounds</b> per scene.</span></div>
+      <div class="armor-card" style="--c:var(--matter)"><span class="ac">Matter ●●</span><span class="an">Matter Armor</span><span class="ad"><b>General Armor 2</b> against every physical attack, immune to Armor Piercing. Nothing against mental attacks. Ask the ST whether it stacks with the Kevlar vest.</span></div>
+    </div>
   </div>
 
   <div class="sec">
-    <div class="sec-h">Counterspell <span class="aside">one-dot Attainment, per Arcanum</span></div>
+    <div class="sec-h"><i class="sk">破</i>Counterspell <span class="aside">one-dot Attainment, per Arcanum</span></div>
     <div class="folio">
       <p style="font-size:15px">Unravel an enemy spell while it's being cast. Requires seeing it in <b>Active Mage Sight</b> of that Arcanum; works in combat out of Initiative order if Renji hasn't acted yet. Instant action, Clash of Wills (Gnosis + Arcanum vs. caster's Gnosis + Arcanum). Always targets the spell's highest Arcanum. <b>+1 Mana</b> if the caster has more dots in it.</p>
       <div class="tbl-wrap"><table>
@@ -636,7 +856,7 @@ td.z{color:var(--ok)} td.m{color:var(--warn)} td.h{color:var(--blood)}
   </div>
 
   <div class="sec">
-    <div class="sec-h">Lesser Utilities <span class="aside">two-dot Attainments</span></div>
+    <div class="sec-h"><i class="sk">用</i>Lesser Utilities <span class="aside">two-dot Attainments</span></div>
     <div style="display:flex;flex-direction:column;gap:10px">
       <div class="folio" style="border-left:4px solid var(--time)">
         <div class="spell-title"><span class="spell-name" style="font-size:16px">Temporal Sympathy</span><span class="spell-arc" style="color:var(--time)">Time ●●</span></div>
@@ -703,10 +923,16 @@ td.z{color:var(--ok)} td.m{color:var(--warn)} td.h{color:var(--blood)}
 <script>
 (function(){
 const GNOSIS=1, MANA_MAX=10, WISDOM=7, SLOTS=1;
+const SPEED=10, DEF=4, STR=4; /* from the Roll20 sheet */
 const ARC={Time:3,Spirit:2,Matter:2};
 const ARC_C={Time:'var(--time)',Spirit:'var(--spirit)',Matter:'var(--matter)'};
 const ARC_T={Time:'time',Spirit:'spirit',Matter:'matter'};
 const RANK=['','Initiate','Apprentice','Disciple','Adept','Master'];
+const ARC_K={Time:'時',Spirit:'霊',Matter:'物'};
+const SPELL_K={accel:['加速','kasoku · acceleration'],balance:['均衡','kinkō · balance'],coax:['招霊','shōrei · calling the spirit']};
+const ATTR_K={Mental:'知',Physical:'身',Social:'交'};
+const mudLabel=k=>{const d=(S.skills&&S.skills[k])||0;return k+' '+d+(d&&ORDER_SKILLS.includes(k)?', +1 Rote Skill':'')};
+const mudraDice=k=>{const d=(S.skills&&S.skills[k])||0;return d+(d&&ORDER_SKILLS.includes(k)?1:0)};
 const ORDER_SKILLS=['Athletics','Empathy','Intimidation']; /* Rote Skills as marked on Roll20 */
 const ATTR_ROWS=[['Power','Intelligence','Strength','Presence'],['Finesse','Wits','Dexterity','Manipulation'],['Resistance','Resolve','Stamina','Composure']];
 const ATTR_DEF={Intelligence:1,Wits:2,Resolve:3,Strength:4,Dexterity:1,Stamina:4,Presence:3,Manipulation:1,Composure:3};
@@ -744,18 +970,8 @@ function showTab(name){
 }
 tabs.forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
 const hash=(location.hash||'').slice(1);
-showTab(['sheet','spells','cast','attain','nimbus'].includes(hash)?hash:(S.tab||'sheet'));
-
-/* ---------- stats ---------- */
-const STAT_IDS={health:'st-health',wp:'st-wp',speed:'st-speed',def:'st-def',init:'st-init'};
-function fillStats(){Object.entries(STAT_IDS).forEach(([k,id])=>{$(id).value=S.stats[k]!==undefined?S.stats[k]:''})}
-fillStats();
-Object.entries(STAT_IDS).forEach(([k,id])=>{
-  const el=$(id);
-  el.addEventListener('input',()=>{S.stats[k]=el.value;save();renderHealth();renderWP();renderCombat();renderPlanners()});
-});
-function updateRawHint(){const r=RAW();$('recalc-hint').textContent='By the book: Health '+r.health+', Willpower '+r.wp+', Speed '+r.speed+', Defense '+r.def+', Initiative '+r.init+'.'}
-$('recalc').addEventListener('click',()=>{const r=RAW();for(const k in r)S.stats[k]=String(r[k]);save();fillStats();renderHealth();renderWP();renderCombat();renderPlanners()});
+if(!['spells','grim','merits','cast','attain','nimbus'].includes(S.tab))S.tab='spells';
+showTab(['spells','grim','merits','cast','attain','nimbus'].includes(hash)?hash:S.tab);
 
 /* ---------- attributes ---------- */
 function dotsEl(val,max,label,onSet){
@@ -764,153 +980,25 @@ function dotsEl(val,max,label,onSet){
     d.addEventListener('click',()=>onSet(val===i?i-1:i));ds.appendChild(d)}
   return ds;
 }
-function renderAttrs(){
-  const g=$('attrs');g.innerHTML='<div class="ch blank"></div><div class="ch">Mental</div><div class="ch">Physical</div><div class="ch">Social</div>';
-  ATTR_ROWS.forEach(row=>{
-    const rh=document.createElement('div');rh.className='rh';rh.textContent=row[0];g.appendChild(rh);
-    row.slice(1).forEach(k=>{
-      const c=document.createElement('div');c.className='attr';c.innerHTML='<span>'+k+'</span>';
-      c.appendChild(dotsEl(A(k),5,k,v=>{S.attrs[k]=v;save();renderAttrs();updateRawHint();renderCombat()}));g.appendChild(c);
-    });
-  });
-}
-
-/* ---------- combat ---------- */
-function renderCombat(){
-  const str=A('Strength'),kat=str+SK('Weaponry')+(SK('Weaponry')?2:0),un=str+SK('Brawl');
-  const init=num('init');
-  $('combat').innerHTML=
-   '<div class="combat-row"><span><b>Katana</b> · Str + Weaponry + Katana spec</span><span class="big">'+kat+'</span><span class="sub">+3 Lethal · Initiative −3'+(init?' (= '+(init-3)+')':'')+' · Str 3 · Size 3 · Quick Draw: draw reflexively</span></div>'+
-   '<div class="combat-row"><span><b>Unarmed</b> · Str + Brawl</span><span class="big">'+un+'</span><span class="sub">+0 Bashing · '+(un+1)+' to grapple (specialty)</span></div>'+
-   '<div class="combat-row"><span><b>Kevlar vest</b> · Armor</span><span class="big">1/3</span><span class="sub">General 1 / Ballistic 3</span></div>'+
-   '<div class="combat-row"><span><b>Defense</b> · Dodge doubles it</span><span class="big">'+(effDef()||'–')+'</span><span class="sub">'+(S.armor==='Time'?'Includes Time Armor +3 · ':'')+'Under Acceleration: (Defense + Potency) × 2 when dodging</span></div>'+
-   '<div class="combat-row"><span><b>Intimidation</b> · Pres + Intim (Menace)</span><span class="big">'+(A('Presence')+SK('Intimidation')+1)+'</span><span class="sub">With the Menace specialty</span></div>';
-}
-
-/* ---------- mage armor ---------- */
-const effDef=()=>num('def')+(S.armor==='Time'?ARC.Time:0);
-const ARMOR={
-  Time:{c:'var(--time)',d:'+'+ARC.Time+' Defense, and Defense works against firearms. After a successful Dodge, 1 Mana: the attacker loses '+ARC.Time+' Initiative for the scene.'},
-  Spirit:{c:'var(--spirit)',d:'Lethal damage from kinetic attacks (bullets, claws, blades) and from ephemeral beings becomes bashing, for '+ARC.Spirit+' wounds.'},
-  Matter:{c:'var(--matter)',d:'General Armor '+ARC.Matter+' against every physical attack, immune to Armor Piercing. Nothing against mental attacks.'}
-};
-function renderArmor(){
-  const g=$('armor-grid');if(!g)return;g.innerHTML='';
-  Object.entries(ARMOR).forEach(([k,v])=>{
-    const b=document.createElement('button');b.type='button';b.className='armor-card';b.style.setProperty('--c',v.c);
-    b.setAttribute('aria-pressed',S.armor===k);
-    b.innerHTML='<span class="ac">'+(S.armor===k?'Active':(S.armor?'Switch · 1 Mana':'Raise · 1 Mana'))+'</span><span class="an">'+k+' Armor</span><span class="ad">'+v.d+'</span>';
-    b.addEventListener('click',()=>{if(S.armor===k)return;if(S.mana<1){$('armor-status').insertAdjacentHTML('afterbegin','<p class="hint" style="color:var(--blood)">No Mana left to raise armor.</p>');return}
-      S.mana-=1;S.armor=k;S.armorUsed=0;save();renderMana();renderArmor();renderCombat();renderPlanners()});
-    g.appendChild(b);
-  });
-  const st=$('armor-status'),df=num('def');
-  if(!S.armor){st.innerHTML='<span class="label">No armor up</span><p class="hint" style="margin-top:4px">Tap an Armor to raise it; 1 Mana comes off the tracker.</p>';return}
-  let body='';
-  if(S.armor==='Time'){const d=df+ARC.Time;body='<div class="big-stats"><div><div class="track-val">'+d+'</div><div class="hint">Defense</div></div><div><div class="track-val">'+d*2+'</div><div class="hint">Dodge</div></div><div><div class="track-val">'+(d+3)*2+'</div><div class="hint">Dodge + Acceleration (Potency 3)</div></div></div><p class="hint" style="margin-top:8px">Defense applies to gunfire. Watch the 1 Mana per turn limit: Armor and Acceleration in the same turn means spreading them over two turns.</p>'}
-  if(S.armor==='Spirit'){const used=S.armorUsed||0;body='<p style="margin-top:6px">Downgrades used this scene:</p><div class="dots" id="armor-used" style="margin-top:6px"></div>'+'<p class="hint" style="margin-top:8px">Tap a dot each time a lethal hit is turned into bashing. '+(ARC.Spirit-used)+' left.</p>'}
-  if(S.armor==='Matter'){body='<div class="big-stats"><div><div class="track-val">'+ARC.Matter+'</div><div class="hint">General Armor</div></div><div><div class="track-val">1/3</div><div class="hint">Kevlar vest</div></div></div><p class="hint" style="margin-top:8px">Armor from different sources usually doesn\'t add up; check with the ST whether he uses the higher one or stacks them.</p>'}
-  st.innerHTML='<div class="track-head"><span class="label">'+S.armor+' Armor · active this scene</span><button class="btn ghost" type="button" id="armor-end">End scene</button></div>'+body;
-  $('armor-end').addEventListener('click',()=>{S.armor=null;S.armorUsed=0;save();renderArmor();renderCombat();renderPlanners()});
-  const u=$('armor-used');
-  if(u){for(let i=0;i<ARC.Spirit;i++){const d=document.createElement('button');d.type='button';d.className='dot'+(i<(S.armorUsed||0)?'':' spent');d.setAttribute('aria-label','Downgrade '+(i+1));
-    d.addEventListener('click',()=>{S.armorUsed=i<(S.armorUsed||0)?i:i+1;save();renderArmor()});u.appendChild(d)}}
-}
-
 /* ---------- arcana ---------- */
 function renderArcana(){
   const w=$('arcana');w.innerHTML='';
   Object.entries(ARC).forEach(([k,v])=>{
     const r=document.createElement('div');r.className='arc-row';r.style.setProperty('--c',ARC_C[k]);
     const ruling=S.ruling.includes(k);
-    r.innerHTML='<span class="arc-name">'+k+'</span><span class="arc-dots">'+'●'.repeat(v)+'<i>'+'●'.repeat(5-v)+'</i></span>';
+    r.innerHTML='<span class="arc-name"><i class="sk">'+ARC_K[k]+'</i>'+k+'</span><span class="arc-dots">'+'●'.repeat(v)+'<i>'+'●'.repeat(5-v)+'</i></span>';
     const b=document.createElement('button');b.type='button';b.className='tag'+(ruling?' ruling':'');
     b.textContent=(ruling?'Ruling':'Common')+' · '+RANK[v];b.title='Tap to switch Ruling / Common';
-    b.addEventListener('click',()=>{S.ruling=ruling?S.ruling.filter(x=>x!==k):S.ruling.concat(k);save();renderArcana()});
+    b.addEventListener('click',()=>{S.ruling=ruling?S.ruling.filter(x=>x!==k):S.ruling.concat(k);save();renderArcana();renderGrim()});
     r.appendChild(b);w.appendChild(r);
   });
   const inf=document.createElement('div');inf.className='arc-row';inf.style.setProperty('--c','var(--blood)');
-  inf.innerHTML='<span class="arc-name">Mind</span><span class="arc-dots"><i>●●●●●</i></span><span class="tag inferior">Inferior</span>';
+  inf.innerHTML='<span class="arc-name"><i class="sk">意</i>Mind</span><span class="arc-dots"><i>●●●●●</i></span><span class="tag inferior">Inferior</span>';
   w.appendChild(inf);
   const paid=Object.keys(ARC).filter(k=>!S.ruling.includes(k));
-  $('arc-note').innerHTML='Tap the tag to mark an Arcanum as <b>Ruling</b>. Set now: '+(S.ruling.length?'<b>'+S.ruling.join(' and ')+'</b> Ruling':'nothing Ruling')+(paid.length?', so improvising with <b>'+paid.join(' or ')+'</b> costs +1 Mana.':', so improvising never costs extra Mana.')+' <b>Mind</b> is Inferior: improvising with it always costs +1 Mana. Rotes and Praxes never pay this.';
+  $('arc-note').innerHTML='Tap the tag to mark an Arcanum as <b>Ruling</b>. Set now: '+(S.ruling.length?'<b>'+S.ruling.join(' and ')+'</b> Ruling':'nothing Ruling')+(paid.length?', so improvising with <b>'+paid.join(' or ')+'</b> costs +1 Mana.':', so improvising never costs extra Mana.')+' <b>Mind</b> is Inferior: improvising with it always costs +1 Mana. Rotes and Praxes never pay this. Table rule: Thyrsus, mixing Ruling Arcana (book Thyrsus rules Life and Spirit).';
 }
 const num=k=>{const v=parseInt(S.stats[k],10);return isNaN(v)?0:v};
-
-/* ---------- health ---------- */
-const DMG=['','/','X','✱'];
-function renderHealth(){
-  const n=Math.min(20,num('health')),t=$('health-track');t.innerHTML='';
-  S.health=S.health.slice(0,n);while(S.health.length<n)S.health.push(0);
-  // sort: aggravated, lethal, bashing from the left
-  const sorted=[...S.health].sort((a,b)=>b-a);
-  sorted.forEach((d,i)=>{
-    const b=document.createElement('button');b.className='box';b.type='button';
-    b.setAttribute('aria-label','Health box '+(i+1)+(d?' '+['','bashing','lethal','aggravated'][d]:' empty'));
-    b.innerHTML=DMG[d]+(i>=n-3?'<span class="wp">−'+(i-(n-3)+1)+'</span>':'');
-    b.addEventListener('click',()=>{const arr=[...S.health].sort((a,c)=>c-a);arr[i]=(arr[i]+1)%4;S.health=arr;save();renderHealth()});
-    t.appendChild(b);
-  });
-  const filled=S.health.filter(x=>x>0).length;
-  const pen=n?Math.max(0,filled-(n-3)):0;
-  $('wound-label').innerHTML=n?(pen?'−'+pen+' <span>dice</span>':filled+'<span> / '+n+'</span>'):'–';
-  $('hdr-wound').textContent=pen?'−'+pen:filled;
-  $('health-hint').innerHTML=n?'Tap to cycle: bashing /, lethal X, aggravated ✱. Damage stacks worst-first from the left.':'Type <b>Health</b> above to draw the boxes.';
-}
-$('health-clear').addEventListener('click',()=>{S.health=S.health.map(()=>0);save();renderHealth()});
-
-/* ---------- willpower ---------- */
-function renderWP(){
-  const n=Math.min(12,num('wp')),t=$('wp-track');t.innerHTML='';
-  S.wpSpent=Math.min(S.wpSpent,n);
-  for(let i=0;i<n;i++){
-    const d=document.createElement('button');d.type='button';d.className='dot'+(i>=n-S.wpSpent?' spent':'');
-    d.setAttribute('aria-label','Willpower '+(i+1));
-    d.addEventListener('click',()=>{const left=n-S.wpSpent;S.wpSpent=i<left?S.wpSpent+1:S.wpSpent-1;save();renderWP()});
-    t.appendChild(d);
-  }
-  $('wp-label').innerHTML=n?(n-S.wpSpent)+'<span> / '+n+'</span>':'–';
-  $('hdr-wp').textContent=n?(n-S.wpSpent):'–';
-  $('wp-hint').innerHTML=n?'Spend 1 for +3 dice, or +2 to a Resistance or Defense.':'Type <b>Willpower</b> above to draw the dots.';
-}
-$('wp-reset').addEventListener('click',()=>{S.wpSpent=0;save();renderWP()});
-
-/* ---------- mana ---------- */
-function renderMana(){
-  const t=$('mana-track');t.innerHTML='';
-  for(let i=0;i<MANA_MAX;i++){
-    const d=document.createElement('button');d.type='button';d.className='dot'+(i>=S.mana?' spent':'');
-    d.setAttribute('aria-label','Mana '+(i+1));
-    d.addEventListener('click',()=>{S.mana=i<S.mana?S.mana-1:S.mana+1;save();renderMana()});
-    t.appendChild(d);
-  }
-  $('mana-count').textContent=S.mana;$('hdr-mana').textContent=S.mana;
-}
-$('mana-minus').addEventListener('click',()=>{S.mana=Math.max(0,S.mana-1);save();renderMana()});
-$('mana-plus').addEventListener('click',()=>{S.mana=Math.min(MANA_MAX,S.mana+1);save();renderMana()});
-$('mana-reset').addEventListener('click',()=>{S.mana=MANA_MAX;save();renderMana()});
-
-/* ---------- wisdom ---------- */
-(function(){const w=$('wis-pips');for(let i=0;i<10;i++){const p=document.createElement('span');p.className='pip'+(i>=WISDOM?' empty':'');w.appendChild(p)}})();
-
-/* ---------- active spells ---------- */
-function renderSlots(){
-  const w=$('slots');w.innerHTML='';
-  S.slots.forEach((v,i)=>{
-    const r=document.createElement('div');r.className='slot'+(i>=SLOTS?' over':'');
-    r.innerHTML='<span class="n">'+(i+1)+'</span><input id="slot-'+i+'" placeholder="'+(i>=SLOTS?'Over the limit: cost +'+(i-SLOTS+1)+' Reach':'Active spell, Potency, Duration…')+'" aria-label="Active spell '+(i+1)+'">'+'<button class="x" type="button" aria-label="Remove">✕</button>';
-    const inp=r.querySelector('input');inp.value=v;
-    inp.addEventListener('input',()=>{S.slots[i]=inp.value;save();updateSlotLabel()});
-    r.querySelector('.x').addEventListener('click',()=>{S.slots.splice(i,1);if(!S.slots.length)S.slots=[''];save();renderSlots()});
-    w.appendChild(r);
-  });
-  updateSlotLabel();
-}
-function updateSlotLabel(){const used=S.slots.filter(s=>s.trim()).length;$('slot-label').innerHTML=used+' <span>/ '+SLOTS+' slot</span>';$('slot-label').style.color=used>SLOTS?'var(--blood)':''}
-$('slot-add').addEventListener('click',()=>{S.slots.push('');save();renderSlots();const last=$('slot-'+(S.slots.length-1));if(last)last.focus()});
-
-/* ---------- notes ---------- */
-$('notes').value=S.notes||'';$('notes').addEventListener('input',e=>{S.notes=e.target.value;save()});
 
 /* ---------- skills ---------- */
 function renderSkills(){
@@ -921,7 +1009,7 @@ function renderSkills(){
     list.forEach(k=>{
       const v=SK(k),row=document.createElement('div');row.className='skill'+(v?'':' zero');
       row.innerHTML='<span class="skill-name">'+k+(ORDER_SKILLS.includes(k)?'<span class="tag order">Rote</span>':'')+(SPECS[k]?'<span class="spec">'+SPECS[k]+'</span>':'')+'</span>';
-      row.appendChild(dotsEl(v,5,k,nv=>{S.skills[k]=nv;save();renderSkills();updateRawHint();renderCombat();renderPlanners()}));
+      row.appendChild(dotsEl(v,5,k,nv=>{S.skills[k]=nv;save();renderSkills();renderPlanners();renderGrim()}));
       col.appendChild(row);
     });
     w.appendChild(col);
@@ -941,14 +1029,14 @@ const SPELLS=[
         'Multiply the subject\'s Speed by Potency. While under the spell\'s effect, the subject always goes first in a turn unless he chooses to delay his action, in which case he may interrupt any other character\'s turn with his own as a reflexive action, then return to the front of the Initiative queue the next turn. Other characters using pre-empting powers provoke a Clash of Wills. Acting in such accelerated time makes the subject very hard to hit, but only as long as he is able to concentrate; his Defense does not change, but add Potency to Defense before doubling it for Dodge actions. He may employ Defense (and Dodges) against firearms.'],
   opts:[{id:'ext',label:'Extended actions: divide time per roll by Potency',reach:1,mana:0,short:'Faster extended actions'},
         {id:'dodge',label:'Dodges gain the rote quality',reach:1,mana:1,short:'Rote Dodges'}],
-  effect:(p,c)=>{const sp=num('speed'),df=effDef();return 'Speed ×'+c.pot+(sp?' = <b>'+sp*c.pot+'</b>':'')+' · always acts first · Dodge: (Defense + '+c.pot+') × 2'+(df?' = <b>'+(df+c.pot)*2+'</b>':'')+' · Defense works vs. firearms · lasts '+c.dur+'.'}},
+  effect:(p,c)=>{const sp=SPEED,df=DEF;return 'Speed ×'+c.pot+(sp?' = <b>'+sp*c.pot+'</b>':'')+' · always acts first · Dodge: (Defense + '+c.pot+') × 2'+(df?' = <b>'+(df+c.pot)*2+'</b>':'')+' · Defense works vs. firearms · lasts '+c.dur+'.'}},
  {id:'balance',name:'Find the Balance',arc:'Matter',req:2,practice:'Ruling',primary:'duration',mana:0,
   skills:['Crafts','Persuasion','Science'],
   def:{time:'ritual',dur:'a1',o:{eight:true}},
   book:['Those initiated into the Stygian Mysteries know that understanding a tool is only the first step toward perfecting it. By subtly manipulating the density and purity of a tool, the mage improves its balance and heft. The tool grants its user the 9-Again quality for the Duration of the spell, so long as it\'s a tool that can benefit from balance or weight distribution.'],
   opts:[{id:'eight',label:'The tool grants 8-again instead',reach:1,mana:0,short:'8-again'}],
   extra:['<b>Tip:</b> cast it on the katana as a ritual before the job. Advanced Duration + 8-again fits in the free Reach, and with Matter as primary-factor Arcanum, <b>1 day</b> costs no dice.','<b>Permanence</b> (Matter ●● Attainment): pay 1 Mana instead of the Reach for Advanced Duration.'],
-  effect:(p,c)=>{const kat=A('Strength')+SK('Weaponry')+(SK('Weaponry')?2:0);return 'Katana grants <b>'+(p.o.eight?'8-again':'9-again')+'</b> for '+c.dur+': '+kat+' dice'+(p.o.eight?', rerolling every 8, 9 and 10':', rerolling 9s and 10s')+'. Takes the spell slot while it lasts.'}},
+  effect:(p,c)=>{const kat=STR+SK('Weaponry')+(SK('Weaponry')?2:0);return 'Katana grants <b>'+(p.o.eight?'8-again':'9-again')+'</b> for '+c.dur+': '+kat+' dice'+(p.o.eight?', rerolling every 8, 9 and 10':', rerolling 9s and 10s')+'. Takes the spell slot while it lasts.'}},
  {id:'coax',name:'Coaxing the Spirits',arc:'Spirit',req:1,practice:'Compelling',primary:'potency',mana:0,
   skills:['Politics','Athletics','Expression'],withstand:'Composure or Rank',
   book:['Though most spirits are but slumbering motes that have no will or sapience, the mage may coax them to brief activity in accordance with their natures. She may compel the spirit (or its physical representation) to take a single instant action in accordance with its nature. A frightened animal might attack or flee, a car might start up, or a cliff face might start a small avalanche. The spell is Withstood by the Rank of the spirit coaxed or the Composure of a living representation, whichever is higher.'],
@@ -982,13 +1070,13 @@ function compute(sp,p){
   add(scAdv?1:0,'Adv. Scale');add(p.advPot?1:0,'Adv. Potency');
   add(p.range==='sensory'?1:p.range==='remote'?2:0,p.range==='remote'?'Remote':'Sensory');
   add(p.swap?1:0,'Swap primary');
-  const used=S.slots.filter(s=>s.trim()).length,overSlots=Math.max(0,used-SLOTS+1);
+  const used=1,overSlots=1;
   add(p.slot?overSlots||1:0,'No free slot');
   sp.opts.forEach(o=>{if(p.o[o.id])add(o.reach,o.short)});
   const free=6-sp.req,over=Math.max(0,reach-free);
   // yantras
-  const ys=[];const skillDots=S.skills[p.skill]||0;
-  if(p.y.mudra)ys.push(['Mudra ('+p.skill+' '+skillDots+')',skillDots,true]);
+  const ys=[];const skillDots=S.skills[p.skill]||0;const mudBonus=skillDots+(skillDots&&ORDER_SKILLS.includes(p.skill)?1:0);
+  if(p.y.mudra)ys.push(['Mudra ('+p.skill+' '+skillDots+(mudBonus>skillDots?' +1 Rote Skill':'')+')',mudBonus,true]);
   if(p.y.conc)ys.push(['Concentration',2,true]);
   if(p.y.mantra)ys.push(['Mantra',2,false]);
   if(p.y.runes)ys.push(['Runes',2,true]);
@@ -1021,15 +1109,13 @@ function compute(sp,p){
   // warnings
   const W=[];
   if(ys.length>2)W.push(['bad','Gnosis 1 allows only 2 Yantras; you picked '+ys.length+'.']);
-  if(p.y.mudra&&!skillDots)W.push(['','Mudra adds 0: set your '+p.skill+' dots in the Sheet tab.']);
+  if(p.y.mudra&&!skillDots)W.push(['','Mudra adds 0: set your '+p.skill+' dots in the Merits tab.']);
   if(nonRefl)W.push(['info','Only one Yantra is reflexive in an instant cast'+(p.y.mantra?' (and Mantra never is)':'')+': +'+nonRefl+' turn'+(nonRefl>1?'s':'')+'.']);
   if(manaTurns)W.push(['info','Mana '+mana+' is over 1 per turn: +'+manaTurns+' turn'+(manaTurns>1?'s':'')+', or pay it in the turns before.']);
   if(capped)W.push(['info','Yantras net capped at +5.']);
   if(p.y.conc)W.push(['info','Concentration: taking damage or a non-reflexive action ends the spell.']);
   if(p.mitig>0&&over===0)W.push(['','No Paradox to mitigate, that Mana is not counted.']);
-  if(mana>S.mana)W.push(['bad','You only have '+S.mana+' Mana left.']);
   if(p.sleepers!=='none'&&over>0){const t={few:'9-again',large:'8-again',crowd:'rote quality'}[p.sleepers];W.push(['','Sleeper witnesses give the Paradox roll '+t+'.'])}
-  if(p.slot&&!used)W.push(['info','You have a free slot right now, the extra Reach may not be needed.']);
   return {base,a,pen,penPot,penDur,penSc,reach,rl,free,over,ys,ysum,net,ritualBonus,pool,pdx,pdxMods,mana,timeTxt,W,pot:potLvl,dur:durLbl,primary};
 }
 
@@ -1053,7 +1139,7 @@ function plannerHTML(sp){
   '<div class="label group-l">Reach options</div><div class="checks">'+
     chk(id,'swap','Make '+other+' the primary factor',p.swap,'+1')+
     chk(id,'advPot','Advanced Potency (+2 vs. Dispel)',p.advPot,'+1')+
-    chk(id,'slot','Cast with no free slot',p.slot,'+1/over')+
+    chk(id,'slot','Another spell already active (no free slot)',p.slot,'+1')+
     (sp.arc==='Matter'?chk(id,'perm','Permanence: Mana instead of Reach for Adv. Duration',p.perm,'1 Mana'):'')+
     sp.opts.map(o=>chk(id,'o.'+o.id,o.label,p.o[o.id],'+'+o.reach+(o.mana?' · '+o.mana+' Mana':''))).join('')+
   '</div>'+
@@ -1069,7 +1155,7 @@ function plannerHTML(sp){
   '</div>'+
   '<div class="result" id="'+id+'-out"></div>'+
   '<div class="mini-btns"><button class="btn ghost" type="button" data-reset="'+id+'">Reset this plan</button>'+
-  (sp.mana||sp.opts.some(o=>o.mana)?'<button class="btn" type="button" data-pay="'+id+'">Pay Mana</button>':'')+'</div>';
+  ''+'</div>';
 }
 
 function resultHTML(sp,c){
@@ -1097,23 +1183,26 @@ function resultHTML(sp,c){
 function renderSpells(){
   const list=$('spell-list');list.innerHTML='';
   SPELLS.forEach(sp=>{
-    const a=ARC[sp.arc],card=document.createElement('article');card.className='spell';card.style.setProperty('--c',ARC_C[sp.arc]);card.id='spell-'+sp.id;
+    const a=ARC[sp.arc],card=document.createElement('article');card.style.setProperty('--c',ARC_C[sp.arc]);card.id='spell-'+sp.id;
     const freeR=6-sp.req;
+    const mud=mudraDice(plan(sp.id).skill),kj=SPELL_K[sp.id]||['',''];
+    card.className='spell ofuda';
     card.innerHTML=
+      '<div class="strip" aria-hidden="true"><span class="v">'+kj[0]+'</span><span class="stamp">'+ARC_K[sp.arc]+'</span></div>'+
+      '<div class="o-body">'+
       '<div class="spell-top">'+
         '<div class="spell-title"><span class="spell-name">'+sp.name+'</span><span class="spell-arc">'+sp.arc+' '+'●'.repeat(sp.req)+'</span></div>'+
-        '<div class="tags"><span class="tag '+ARC_T[sp.arc]+'">Rote</span><span class="tag">'+sp.practice+'</span><span class="tag">Primary: '+(sp.primary==='potency'?'Potency':'Duration')+'</span>'+(sp.mana?'<span class="tag cost">'+sp.mana+' Mana</span>':'')+(sp.withstand?'<span class="tag">Withstand: '+sp.withstand+'</span>':'')+'</div>'+
-        '<div class="pool-strip">'+
-          '<div class="ps"><span class="ps-v">'+(GNOSIS+a)+'</span><span class="ps-l">Gnosis + '+sp.arc+'</span></div>'+
-          '<div class="ps"><span class="ps-v" id="'+sp.id+'-mud">+'+(S.skills[plan(sp.id).skill]||0)+'</span><span class="ps-l">Mudra · '+sp.skills.join(' / ')+'</span></div>'+
-          '<div class="ps"><span class="ps-v">'+freeR+'</span><span class="ps-l">free Reach</span></div>'+
-          '<div class="ps grow"><span class="ps-v" style="font-size:15px">'+(sp.primary==='potency'?'Potency '+a:STD_DUR[a-1]+' / '+ADV_DUR[a-1])+'</span><span class="ps-l">free primary factor</span></div>'+
-        '</div>'+
+        '<div class="jp">'+kj[0]+' · '+kj[1]+'</div>'+
+        '<div class="pool-row"><div class="bigd"><span id="'+sp.id+'-pool">'+(GNOSIS+a+mud)+'</span><small>DICE</small></div>'+
+          '<div class="eq"><b>'+(GNOSIS+a)+'</b> Gnosis + '+sp.arc+' · <b id="'+sp.id+'-mud">+'+mud+'</b> Mudra (<span id="'+sp.id+'-mudl">'+mudLabel(plan(sp.id).skill)+'</span>)<br>'+
+          '<b>'+freeR+'</b> free Reach · '+(sp.primary==='potency'?'Potency '+a+' free':STD_DUR[a-1]+' or '+ADV_DUR[a-1]+' free')+'</div></div>'+
+        '<div class="tags"><span class="tag">Rote</span><span class="tag">'+sp.practice+'</span><span class="tag">Primary: '+(sp.primary==='potency'?'Potency':'Duration')+'</span>'+(sp.mana?'<span class="tag cost">'+sp.mana+' Mana</span>':'')+(sp.withstand?'<span class="tag">Withstand: '+sp.withstand+'</span>':'')+'</div>'+
       '</div>'+
       '<details class="fold"><summary>Book text &amp; Reach effects</summary><div class="fold-body"><div class="book">'+sp.book.map(t=>'<p>'+t+'</p>').join('')+'</div>'+
         ((sp.opts.length||sp.extra)?'<div class="reach-list">'+sp.opts.map(o=>'<div><b>+'+o.reach+' Reach'+(o.mana?', '+o.mana+' Mana':'')+':</b> '+o.label+'.</div>').join('')+(sp.extra||[]).map(t=>'<div>'+t+'</div>').join('')+'</div>':'')+
       '</div></details>'+
-      '<details class="fold planner"'+(S.openPlan===sp.id?' open':'')+'><summary>Plan this cast</summary><div class="fold-body">'+plannerHTML(sp)+'</div></details>';
+      '<details class="fold planner"'+(S.openPlan===sp.id?' open':'')+'><summary>Plan this cast</summary><div class="fold-body">'+plannerHTML(sp)+'</div></details>'+
+      '</div>';
     list.appendChild(card);
     card.querySelector('details.planner').addEventListener('toggle',e=>{if(e.target.open){S.openPlan=sp.id;save()}});
     wire(card,sp);
@@ -1136,20 +1225,181 @@ function wire(card,sp){
   });
   const r=card.querySelector('[data-reset]');
   if(r)r.addEventListener('click',()=>{S.plans[sp.id]=defPlan(sp);save();S.openPlan=sp.id;renderSpells()});
-  const pay=card.querySelector('[data-pay]');
-  if(pay)pay.addEventListener('click',()=>{const c=compute(sp,plan(sp.id));S.mana=Math.max(0,S.mana-c.mana);save();renderMana();renderPlanners();pay.textContent='Paid '+c.mana;setTimeout(()=>{pay.textContent='Pay Mana'},1400)});
 }
 
 function renderPlanners(){
   SPELLS.forEach(sp=>{
     const out=$(sp.id+'-out');if(!out)return;
     const c=compute(sp,plan(sp.id));out.innerHTML=resultHTML(sp,c);
-    const m=$(sp.id+'-mud');if(m)m.textContent='+'+(S.skills[plan(sp.id).skill]||0);
+    const sk=plan(sp.id).skill,md=mudraDice(sk);
+    const m=$(sp.id+'-mud');if(m)m.textContent='+'+md;
+    const ml=$(sp.id+'-mudl');if(ml)ml.textContent=mudLabel(sk);
+    const pl=$(sp.id+'-pool');if(pl)pl.textContent=GNOSIS+ARC[sp.arc]+md;
   });
 }
 
+/* ---------- grimoire: every spell Reiki can improvise (Time ≤3, Spirit ≤2, Matter ≤2) ---------- */
+/* r: Reach effects [cost, text]. x: needs another Arcanum [arcanum, dots, text]. Summaries paraphrase MtAw 2e. */
+const GRIM=[
+ // TIME •
+ {n:'Divination',a:'Time',l:1,pr:'Knowing',pf:'Potency',sk:'Academics, Empathy, Investigation',p:186,
+  s:'Look at the subject\'s most likely future. Ask one broad question per Potency; the ST answers Yes, No or Irrelevant. The further ahead you look, the more likely the answer changes before it happens.',
+  r:[[1,'Ask specific questions and get fuller, mostly accurate answers instead of yes/no.']]},
+ {n:'Green Light / Red Light',a:'Time',l:1,pr:'Compelling',pf:'Duration',sk:'Computer, Larceny, Subterfuge',p:187,
+  s:'Bend small timings around the subject. Cast kindly, lights turn green and rides arrive on cue. Cast against them, every possible delay finds them.'},
+ {n:'Momentary Flux',a:'Time',l:1,pr:'Knowing',pf:'Potency',sk:'Investigation, Streetwise, Survival',p:187,
+  s:'Sense whether the subject will turn out good or bad for you in the likely future, without learning why. Can be cast on yourself to judge your own plan. With Temporal Sympathy it can read a subject\'s past self (Withstood by temporal sympathy).',
+  r:[[1,'+Potency to Initiative when acting on what you learned.']]},
+ {n:'Perfect Timing',a:'Time',l:1,pr:'Unveiling',pf:'Duration',sk:'Empathy, Socialize, Streetwise',p:187,
+  s:'During the Duration, spend a turn standing still (no Defense) to plan. The next mundane instant action gets +Potency dice. Never helps extended actions or spellcasting.'},
+ {n:'Postcognition',a:'Time',l:1,pr:'Unveiling',pf:'Potency',sk:'Academics, Empathy, Investigation',p:187,
+  s:'Watch the subject\'s past in real time from a moment you choose, for the spell\'s Duration. You lose Defense and cannot act while watching. Time ●● lets you look into the distant past of changed subjects, Withstood by temporal sympathy.',
+  r:[[1,'Scrub the vision like a video: pause, rewind, speed up.'],[1,'Stay aware of your surroundings and keep your Defense.']]},
+ // TIME ••
+ {n:'Choose the Thread',a:'Time',l:2,pr:'Ruling',pf:'Potency',w:'Resolve',sk:'Occult, Science, Subterfuge',p:187,
+  s:'The subject rolls their next mundane roll twice, and you pick which result counts.',
+  r:[[2,'Also works on spellcasting rolls and supernatural powers.']]},
+ {n:'Constant Presence',a:'Time',l:2,pr:'Shielding',pf:'Duration',sk:'Occult, Persuasion, Survival',p:187,
+  s:'Protects the subject from changes to the timeline. Any rewrite of history by time travel forces a Clash of Wills; if you win, the subject is untouched by it.'},
+ {n:'Hung Spell',a:'Time',l:2,pr:'Ruling',pf:'Duration',sk:'Crafts, Occult, Expression',p:187,
+  s:'A mage subject can suspend up to Potency of their own spells (built for it, 1 Mana each). They stay in that mage\'s spell control and go off together when Hung Spell ends or is cancelled.',
+  x:[['Fate',2,'Conditional Duration: release the hung spells on a trigger.']]},
+ {n:'Shield of Chronos',a:'Time',l:2,pr:'Veiling',pf:'Duration',sk:'Academics, Stealth, Subterfuge',p:188,
+  s:'Any magic that views the subject through time, past or future, has to win a Clash of Wills.',
+  r:[[1,'Plant a false version of events for prying powers to find instead.']]},
+ {n:'Tipping the Hourglass',a:'Time',l:2,pr:'Ruling',pf:'Potency',w:'Resolve',sk:'Athletics, Crafts, Investigation',p:188,
+  s:'Add or subtract Potency from the subject\'s Initiative. Anyone who already acted this turn doesn\'t act again.'},
+ {n:'Veil of Moments',a:'Time',l:2,pr:'Shielding',pf:'Duration',sk:'Medicine, Investigation, Subterfuge',p:188,
+  s:'Nothing that worsens with time affects the subject: no bleeding out, poison and disease pause, no new Conditions or Tilts (supernatural ones force a Clash of Wills), no aging. The price: no natural healing, no regaining Willpower or Mana, no spending Experiences.',
+  r:[[1,'Ignore Persistent Conditions, and their timers pause.'],[1,'Heal naturally anyway.'],[1,'Regain Willpower anyway.'],[1,'Regain Mana anyway.']]},
+ // TIME •••
+ {n:'Acceleration',a:'Time',l:3,pr:'Perfecting',pf:'Potency',cost:1,sk:'Athletics, Drive, Stealth',p:188,rote:'accel',
+  s:'Speed × Potency. The subject always acts first (or interrupts anyone reflexively if delaying); pre-empting powers force a Clash of Wills. Defense works against firearms, and Dodge adds Potency before doubling.',
+  r:[[1,'Extended actions take time per roll ÷ Potency (not ritual casting).'],[1,'For 1 Mana, Dodges get the rote quality.']]},
+ {n:'Chronos\' Curse',a:'Time',l:3,pr:'Fraying',pf:'Potency',cost:1,w:'Stamina',sk:'Academics, Occult, Intimidation',p:189,
+  s:'Slow the subject down: Speed ÷ Potency (round down), they always act last, and lose Potency from Defense. Their speech comes out as a long drawn-out sound.',
+  r:[[1,'For 1 Mana, the subject loses Defense entirely.'],[1,'Extended actions take time per roll × Potency.']]},
+ {n:'Shifting Sands',a:'Time',l:3,pr:'Fraying',pf:'Potency',sk:'Academics, Occult, Survival',p:189,
+  s:'Send the subject back Potency turns. They keep injuries and Conditions from the undone turns, and spent Mana and Willpower stay spent. Spells cast on them keep going; other spells from that window are cancelled. Changes become Lasting once they catch up to the present.',
+  r:[[1,'Go back a full scene (can be taken more than once).']]},
+ {n:'Temporal Summoning',a:'Time',l:3,pr:'Weaving',pf:'Potency',sk:'Athletics, Investigation, Persuasion',p:189,
+  s:'Replace the subject with an earlier version of itself for the Duration. Unchanged pasts only, unless you add Temporal Sympathy (Renji has it): then restore ruins, make enemies young again, even bring back the dead. Whatever happens to the summoned version carries over when the present one returns.'},
+ {n:'Weight of Years',a:'Time',l:3,pr:'Perfecting',pf:'Potency',sk:'Crafts, Intimidation, Medicine',p:190,
+  s:'Attack spell. Objects take Potency damage straight to Structure (and lose 1 Durability per 2 Structure). Living subjects take Potency bashing. The ST may rule some immortals immune.',
+  r:[[1,'Living subjects also lose Potency from Athletics through exhaustion.']]},
+ // SPIRIT •
+ {n:'Coaxing the Spirits',a:'Spirit',l:1,pr:'Compelling',pf:'Potency',w:'Composure or Rank',sk:'Politics, Athletics, Expression',p:180,rote:'coax',
+  s:'Nudge a spirit, or the thing it lives in, into one instant action true to its nature: a car starts, a scared dog bolts, loose rocks slide. Withstood by the spirit\'s Rank or a living host\'s Composure, whichever is higher.'},
+ {n:'Exorcist\'s Eye',a:'Spirit',l:1,pr:'Unveiling',pf:'Duration',sk:'Occult, Survival, Socialize',p:180,
+  s:'See and speak with spirits in Twilight, asleep in objects or possessing someone. Also senses spirit Manifestation Conditions nearby and the conduit of a Reaching spirit, but not across the Gauntlet.',
+  r:[[1,'Look across the Gauntlet into the Shadow (Withstood by Gauntlet Strength).']],
+  x:[['Death',1,'Works on ghosts too.'],['Mind',1,'Works on Goetia too.']]},
+ {n:'Gremlins',a:'Spirit',l:1,pr:'Compelling',pf:'Potency',sk:'Larceny, Politics, Subterfuge',p:180,
+  s:'When someone fails a roll using the subject object as equipment, the failure becomes a dramatic failure, up to Potency times. A player character still gets the Beat.',
+  r:[[1,'While the object is in sensory range, you choose which failures turn dramatic.']]},
+ {n:'Invoke Bane',a:'Spirit',l:1,pr:'Compelling',pf:'Duration',w:'Rank',sk:'Brawl, Intimidation, Occult',p:180,
+  s:'A spirit must spend 1 Willpower to come within the spell\'s area around its Bane, and can never touch it. If already inside and it fails, it flees at once. Rank 5 or lower.'},
+ {n:'Know Spirit',a:'Spirit',l:1,pr:'Knowing',pf:'Potency',w:'Rank',sk:'Academics, Brawl, Socialize',p:180,
+  s:'Learn one fact per Potency: its name, Rank, Manifestations, Numina, Influences (and roughly how strong), or its Ban or Bane.'},
+ // SPIRIT ••
+ {n:'Cap the Well',a:'Spirit',l:2,pr:'Shielding',pf:'Duration',sk:'Politics, Survival, Persuasion',p:180,
+  s:'Ward a source of Essence. Anything trying to feed on it or siphon it, spirit, mage or werewolf, must win a Clash of Wills. It\'s still easy to sense.'},
+ {n:'Channel Essence',a:'Spirit',l:2,pr:'Ruling',pf:'Potency',sk:'Occult, Persuasion, Survival',p:180,
+  s:'Move up to Potency Essence from a Resonant Condition into yourself, or from you into a spirit or vessel. No faster than your Mana per turn (1), and your Mana plus Essence can\'t exceed your Mana max.',
+  r:[[1,'Siphon straight from a spirit (Withstood by its Rank).']],
+  x:[['Death',2,'Can target ghosts.'],['Mind',2,'Can target Goetia.']]},
+ {n:'Command Spirit',a:'Spirit',l:2,pr:'Ruling',pf:'Potency',w:'Rank',sk:'Medicine, Athletics, Persuasion',p:181,
+  s:'The spirit carries out Potency commands while the spell lasts. Orders against its own interest, like leaving a host or Fetter, force a Clash of Wills. Rank 5 or lower.'},
+ {n:'Ephemeral Shield',a:'Spirit',l:2,pr:'Shielding',pf:'Duration',sk:'Animal Ken, Medicine, Stealth',p:181,
+  s:'Spirit Numina, Influences and Manifestations must win a Clash of Wills to affect the subject.',
+  r:[[1,'Also deflects Spirit spells and werewolf spirit magic.'],[1,'Also covers spirits\' physical attacks.']],
+  x:[['Death',2,'Also shields from ghosts.'],['Mind',2,'Also shields from Goetia.']]},
+ {n:'Gossamer Touch',a:'Spirit',l:2,pr:'Ruling',pf:'Duration',sk:'Brawl, Crafts, Intimidation',p:181,
+  s:'The subject\'s body becomes solid to spirits in Twilight: touch, grab and fight them.',
+  r:[[1,'Carried objects are solid to them too (the katana included).'],[1,'Unarmed attacks against spirits count as a weapon with damage = Potency.']],
+  x:[['Death',2,'Works on ghosts.'],['Mind',2,'Works on Goetia.']]},
+ {n:'Opener of the Way',a:'Spirit',l:2,pr:'Ruling',pf:'Duration',sk:'Athletics, Computers, Socialize',p:181,
+  s:'Turn the Resonant Condition on the subject into the Open Condition, or the other way around.'},
+ {n:'Shadow Walk',a:'Spirit',l:2,pr:'Veiling',pf:'Duration',sk:'Occult, Stealth, Streetwise',p:181,
+  s:'The subject goes unnoticed by spirits and Spirit magic. Any supernatural attempt to detect them forces a Clash of Wills.'},
+ {n:'Slumber',a:'Spirit',l:2,pr:'Ruling',pf:'Duration',w:'Rank',sk:'Expression, Occult, Weaponry',p:181,
+  s:'A destroyed spirit in hibernation regains 1 Essence every Potency days instead of every day, for as long as the spell lasts.'},
+ // MATTER •
+ {n:'Craftsman\'s Eye',a:'Matter',l:1,pr:'Knowing',pf:'Duration',sk:'Crafts, Investigation, Science',p:154,
+  s:'Study an object for a turn to understand what it\'s for, that it has no purpose, or what\'s stopping it from working.',
+  r:[[1,'Also know how to use it (safe combinations, puzzle solutions) and get 8-again using it for its purpose. Latest object only.'],[2,'See every possible use of it laid out in Supernal symbols.']],
+  x:[['Fate',1,'Name a task: anything that would help with it stands out.']]},
+ {n:'Detect Substance',a:'Matter',l:1,pr:'Unveiling',pf:'Duration',sk:'Crafts, Investigation, Science',p:154,
+  s:'Pick Potency substances or objects, as broad or narrow as you like ("steel", "a knife", "my knife"). You know whenever they\'re in the area and where.',
+  x:[['Time',1,'Also tells whether it was in the area within the spell\'s Duration.'],['Forces',1,'Search devices for a type of file (photos, audio, documents).']]},
+ {n:'Discern Composition',a:'Matter',l:1,pr:'Knowing',pf:'Potency',sk:'Crafts, Investigation, Science',p:154,
+  s:'Know an object\'s exact makeup: weight, density, every element in it. On a Supernal Artifact, roll its dots against your Gnosis or gain Shaken.',
+  r:[[1,'Also sense anything hidden inside it.'],[1,'Find its weak point: attacks on it ignore Potency Durability until it\'s destroyed or repaired.']],
+  x:[['Space',2,'Know exactly where its materials came from.']]},
+ {n:'Lodestone',a:'Matter',l:1,pr:'Compelling',pf:'Duration',sk:'Crafts, Larceny, Science',p:154,
+  s:'A chosen substance or kind of object in the area drifts toward the subject whenever something moves it, or away from them if you choose. Keeps off rain or tear gas, but can\'t deflect an attack.'},
+ {n:'Remote Control',a:'Matter',l:1,pr:'Compelling',pf:'Potency',sk:'Crafts, Drive, Intimidation',p:155,
+  s:'Make a mechanical object do one instant action it can perform: flip a switch, drop a press, shift a car into gear. If it needs a roll, Potency counts as the successes.',
+  r:[[1,'Complex or extended tasks, or continuous control for the Duration.']]},
+ // MATTER ••
+ {n:'Alchemist\'s Touch',a:'Matter',l:2,pr:'Shielding',pf:'Potency',sk:'Crafts, Survival, Persuasion',p:155,
+  s:'Choose a material. Its own nature can\'t hurt the subject: no bashing from it, lethal reduced by Potency, no help against aggravated. Only harm from what the stuff is (acid, radiation, chlorine), not from force like bullets or blades.',
+  r:[[1,'Protect against one more material.'],[2,'Immune to its bashing and lethal; aggravated reduced by Potency.']],
+  x:[['Forces',2,'Also ignore its extreme heat or cold: walk on lava, hold liquid nitrogen.']]},
+ {n:'Find the Balance',a:'Matter',l:2,pr:'Ruling',pf:'Duration',sk:'Crafts, Persuasion, Science',p:155,rote:'balance',
+  s:'Perfect a tool\'s weight and heft: its user gets 9-again for the Duration, if balance matters for it.',
+  r:[[1,'8-again instead.']]},
+ {n:'Hidden Hoard',a:'Matter',l:2,pr:'Veiling',pf:'Duration',sk:'Larceny, Occult, Subterfuge',p:156,
+  s:'An object becomes beneath notice. Mundane attempts to find it fail automatically; supernatural ones force a Clash of Wills.'},
+ {n:'Machine Invisibility',a:'Matter',l:2,pr:'Veiling',pf:'Duration',sk:'Larceny, Science, Stealth',p:156,
+  s:'Cameras, microphones and sensors don\'t register the subject. Supernatural devices force a Clash of Wills. Perfect for the Chainwork.',
+  r:[[1,'Also fools magic-animated constructs like zombies and golems (always a Clash of Wills).']]},
+ {n:'Shaping',a:'Matter',l:2,pr:'Ruling',pf:'Potency',w:'Durability',sk:'Crafts, Expression, Persuasion',p:156,
+  s:'Sculpt liquids, gases and soft solids into any shape, ignoring gravity, for the Duration. Can\'t change state (solid to liquid). Intricate shapes may need Wits + Crafts.',
+  r:[[1,'Shape solids too; warping gear removes 1 equipment bonus or damage per Potency.'],[1,'Building or repairing: −Potency successes needed (minimum 1).'],[2,'Create an Environmental Tilt: Earthquake, Flooded, Howling Winds.']]}
+];
+const ARC_HAVE={Time:3,Spirit:2,Matter:2};
+let GF={arc:'all',lvl:0,q:''};
+try{const g=JSON.parse(localStorage.getItem('renji-grim-filter'));if(g)GF=Object.assign(GF,g)}catch(e){}
+function grimMeta(sp){
+  const a=ARC[sp.a],free=a-sp.l+1,ruling=S.ruling.includes(sp.a);
+  const mana=(sp.cost||0)+(ruling?0:1);
+  return {pool:GNOSIS+a,free,mana,ruling,potFree:a,durFree:STD_DUR[a-1]+' / '+ADV_DUR[a-1]};
+}
+function renderGrim(){
+  const box=$('grim-list');if(!box)return;
+  const q=GF.q.trim().toLowerCase();
+  const list=GRIM.filter(sp=>(GF.arc==='all'||sp.a===GF.arc)&&(!GF.lvl||sp.l===GF.lvl)&&(!q||(sp.n+' '+sp.s+' '+sp.pr+' '+(sp.r||[]).map(r=>r[1]).join(' ')).toLowerCase().includes(q)));
+  $('grim-count').textContent=list.length+' of '+GRIM.length+' spells';
+  box.innerHTML=list.length?'':'<p class="hint">No spell matches. Clear the search or pick another Arcanum.</p>';
+  list.forEach(sp=>{
+    const m=grimMeta(sp),el=document.createElement('article');
+    el.className='spell ofuda gcard';el.style.setProperty('--c',ARC_C[sp.a]);
+    const pf=sp.pf==='Potency'?'Potency '+m.potFree+' free':m.durFree+' free';
+    const reach=(sp.r||[]).map(r=>'<div><b>+'+r[0]+' Reach:</b> '+r[1]+'</div>').join('');
+    const adds=(sp.x||[]).map(x=>{const ok=(ARC_HAVE[x[0]]||0)>=x[1];return '<div class="'+(ok?'':'locked')+'"><b>Add '+x[0]+' '+'●'.repeat(x[1])+':</b> '+x[2]+(ok?'':' <em>(Renji lacks '+x[0]+')</em>')+'</div>'}).join('');
+    el.innerHTML='<div class="strip" aria-hidden="true"><span class="v">'+ARC_K[sp.a]+'</span><span class="lv">'+'●'.repeat(sp.l)+'</span></div>'+
+      '<div class="o-body"><div class="spell-top">'+
+        '<div class="spell-title"><span class="spell-name">'+sp.n+'</span><span class="spell-arc">'+sp.a+' '+'●'.repeat(sp.l)+'</span></div>'+
+        '<div class="g-stats"><span><b>'+m.pool+'</b> dice</span><span><b>'+m.free+'</b> free Reach</span><span>'+pf+'</span><span class="'+(m.mana?'g-cost':'')+'">'+(m.mana?m.mana+' Mana':'no Mana')+'</span>'+(sp.rote?'<span class="g-rote">Rote: '+(GNOSIS+ARC[sp.a]+mudraDice(plan(sp.rote).skill))+' dice</span>':'')+'</div>'+
+        '<p class="g-sum">'+sp.s+'</p>'+
+        ((reach||adds)?'<div class="reach-list">'+reach+adds+'</div>':'')+
+        '<div class="tags"><span class="tag">'+sp.pr+'</span><span class="tag">Primary: '+sp.pf+'</span>'+(sp.w?'<span class="tag">Withstand: '+sp.w+'</span>':'')+(sp.cost?'<span class="tag cost">Cost: '+sp.cost+' Mana</span>':'')+'<span class="tag">p. '+sp.p+'</span></div>'+
+        '<div class="g-sk">Rote skills: '+sp.sk+'</div>'+
+      '</div></div>';
+    box.appendChild(el);
+  });
+  document.querySelectorAll('[data-garc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.garc===GF.arc));
+  document.querySelectorAll('[data-glvl]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.glvl===GF.lvl));
+  try{localStorage.setItem('renji-grim-filter',JSON.stringify(GF))}catch(e){}
+}
+document.querySelectorAll('[data-garc]').forEach(b=>b.addEventListener('click',()=>{GF.arc=b.dataset.garc;renderGrim()}));
+document.querySelectorAll('[data-glvl]').forEach(b=>b.addEventListener('click',()=>{GF.lvl=+b.dataset.glvl;renderGrim()}));
+(function(){const q=$('grim-q');if(!q)return;q.value=GF.q;q.addEventListener('input',()=>{GF.q=q.value;renderGrim()})})();
+
 /* ---------- init ---------- */
-renderAttrs();updateRawHint();renderArcana();renderHealth();renderWP();renderMana();renderSlots();renderSkills();renderCombat();renderArmor();renderSpells();
+(function(){const t=document.querySelector('.tabbar');const set=()=>{if(t)document.documentElement.style.setProperty('--tabh',t.offsetHeight+'px')};set();addEventListener('resize',set)})();
+renderArcana();renderSkills();renderSpells();renderGrim();
 })();
 </script>
 </body>
