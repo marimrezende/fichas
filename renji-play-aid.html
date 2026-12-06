@@ -342,7 +342,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* kanji tab bar */
 .tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(240,234,216,.97);border-bottom:1px solid var(--rule-strong);margin-top:6px;overflow:visible}
-.tabs-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tabs-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 8px;border-bottom:2px solid transparent;color:var(--ink-faint);min-width:0}
 .tab .tk{font-family:var(--f-mincho);font-weight:800;font-size:20px;line-height:1;letter-spacing:0}
 .tab .tl{font-family:var(--f-display);font-weight:600;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase}
@@ -506,6 +506,51 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .armor-card{cursor:default}
 @media(max-width:460px){.tab .tl{font-size:8.5px;letter-spacing:.08em}.tab .tk{font-size:19px}}
 
+
+/* TABLES TAB */
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule-strong)}
+.thumbs>div{padding:12px 12px 10px;border-right:1px solid var(--rule);min-width:0}
+.thumbs>div:last-child{border-right:none}
+.thumbs b{display:block;font-family:var(--f-mincho);font-weight:800;font-size:26px;line-height:1}
+.thumbs span{display:block;font-size:13px;color:var(--ink-soft);line-height:1.35;margin-top:5px}
+@media(max-width:620px){.thumbs{grid-template-columns:1fr 1fr}.thumbs>div:nth-child(2){border-right:none}.thumbs>div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+.sc-ctl{display:flex;flex-direction:column;gap:12px}
+.sc-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.sc-row>.label{min-width:110px}
+.sc-nums{gap:10px 22px}
+.sc-nums .f{flex-direction:row;align-items:center;gap:8px}
+.sc-nums .num:disabled{opacity:.35}
+.sc-sum{display:flex;gap:16px;align-items:center;padding-top:12px;border-top:1px solid var(--rule)}
+.sc-pool{text-align:center;min-width:70px}
+.sc-pool b{display:block;font-family:var(--f-mincho);font-weight:800;font-size:46px;line-height:.9}
+.sc-pool span{font-family:var(--f-display);font-weight:600;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.sc-detail{font-size:14.5px;line-height:1.6;color:var(--ink-soft);min-width:0}
+.sc-detail b{color:var(--ink)}
+.ladders{display:flex;flex-direction:column;gap:14px}
+.ladder{min-width:0}
+.l-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.l-name{font-family:var(--f-mincho);font-weight:800;font-size:17px}
+.l-reach,.l-prim{font-family:var(--f-display);font-weight:600;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--rule-strong);color:var(--ink-soft)}
+.l-prim{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rungs{display:flex;gap:4px;overflow-x:auto;padding-bottom:4px}
+.rung{flex:1 0 92px;display:flex;flex-direction:column;gap:2px;padding:8px 9px;border-top:3px solid var(--rc);background:rgba(247,242,228,.8)}
+.rung .r-st{font-size:13px;color:var(--ink-soft);white-space:nowrap}
+.rung .r-pen{font-family:var(--f-mincho);font-weight:800;font-size:20px;line-height:1.1;color:var(--rc)}
+.rung .r-pool{font-size:12.5px;font-style:italic;color:var(--ink-soft)}
+.rung .r-x{font-size:11px;color:var(--shu)}
+.rung.ok{--rc:var(--ink)}
+.rung.free{--rc:var(--ok);background:rgba(44,98,48,.07)}
+.rung.chance{--rc:var(--warn);background:rgba(164,90,18,.07)}
+.rung.imp{--rc:var(--blood);background:var(--blood-wash)}
+.rung.imp .r-pool{color:var(--blood)}
+.reach-menu td:first-child{font-family:var(--f-mincho);font-weight:800;color:var(--shu);white-space:nowrap}
+.freer td{text-align:center}.freer td:first-child{text-align:left}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px}
+.pchip{font-size:13.5px;padding:4px 10px;border:1px solid var(--rule-strong)}
+.pchip.bad{color:var(--blood);border-color:rgba(125,28,28,.35)}
+.pchip.good{color:var(--ok);border-color:rgba(44,98,48,.4)}
+@media(max-width:460px){.tab .tl{font-size:7.5px;letter-spacing:.04em}.tab .tk{font-size:18px}}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -543,6 +588,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <button class="tab" role="tab" id="tab-grim" aria-controls="p-grim" aria-selected="false" data-tab="grim"><span class="tk">書</span><span class="tl">Grimoire</span></button>
     <button class="tab" role="tab" id="tab-merits" aria-controls="p-merits" aria-selected="false" data-tab="merits"><span class="tk">徳</span><span class="tl">Merits</span></button>
     <button class="tab" role="tab" id="tab-cast" aria-controls="p-cast" aria-selected="false" data-tab="cast"><span class="tk">法</span><span class="tl">Cast</span></button>
+    <button class="tab" role="tab" id="tab-scale" aria-controls="p-scale" aria-selected="false" data-tab="scale"><span class="tk">表</span><span class="tl">Tables</span></button>
     <button class="tab" role="tab" id="tab-attain" aria-controls="p-attain" aria-selected="false" data-tab="attain"><span class="tk">得</span><span class="tl">Attain</span></button>
     <button class="tab" role="tab" id="tab-nimbus" aria-controls="p-nimbus" aria-selected="false" data-tab="nimbus"><span class="tk">墨</span><span class="tl">Nimbus</span></button>
   </div>
@@ -830,6 +876,88 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </section>
 
+<!-- ============ TABLES ============ -->
+<section class="panel" id="p-scale" role="tabpanel" aria-labelledby="tab-scale" hidden>
+
+  <div class="thumbs">
+    <div><b>−2</b><span>dice per factor step past what's free</span></div>
+    <div><b>+1</b><span>Paradox die per Reach past what's free</span></div>
+    <div><b>+1 / +2</b><span>dice per Yantra (Mudra = Skill dots, max 2 Yantras, +5 net)</span></div>
+    <div><b>0 · −6</b><span>pool 0 to −5 = chance die · −6 or less = impossible</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><i class="sk">量</i>Dice ladder <span class="aside">pick a cast, see what each step leaves you</span></div>
+    <div class="folio sc-ctl">
+      <div class="sc-row"><span class="label">Arcanum</span>
+        <div class="gchips" role="group" aria-label="Arcanum">
+          <button class="gchip" type="button" data-sca="3" style="--c:var(--time)"><i class="sk">時</i>Time 3</button>
+          <button class="gchip" type="button" data-sca="2s" style="--c:var(--spirit)"><i class="sk">霊</i>Spirit 2</button>
+          <button class="gchip" type="button" data-sca="2m" style="--c:var(--matter)"><i class="sk">物</i>Matter 2</button>
+        </div></div>
+      <div class="sc-row"><span class="label">Method</span>
+        <div class="gchips" role="group" aria-label="Method">
+          <button class="gchip" type="button" data-scm="rote">Rote</button>
+          <button class="gchip" type="button" data-scm="praxis">Praxis</button>
+          <button class="gchip" type="button" data-scm="imp">Improvised</button>
+        </div></div>
+      <div class="sc-row"><span class="label">Primary factor</span>
+        <div class="gchips" role="group" aria-label="Primary factor">
+          <button class="gchip" type="button" data-scp="potency">Potency</button>
+          <button class="gchip" type="button" data-scp="duration">Duration</button>
+        </div></div>
+      <div class="sc-row sc-nums">
+        <label class="f"><span>Mudra dice</span><input class="num" type="number" min="0" max="6" id="sc-mud"></label>
+        <label class="f"><span>Other Yantras</span><input class="num" type="number" min="0" max="5" id="sc-yan"></label>
+      </div>
+      <div class="sc-sum" id="sc-sum"></div>
+    </div>
+    <div id="sc-ladders" class="ladders"></div>
+    <p class="hint">Each row changes one factor and leaves the rest basic. Penalties from different factors add up: Potency 3 and 5 turns on a non-primary Duration is −4 and −6.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><i class="sk">伸</i>What one Reach buys</div>
+    <div class="tbl-wrap"><table class="reach-menu">
+      <tr><th>Reach</th><th>Change</th><th>Why you'd do it</th></tr>
+      <tr><td>1</td><td>Ritual → <b>Instant</b></td><td>Cast in combat instead of 3 hours</td></tr>
+      <tr><td>1</td><td>Touch → <b>Sensory range</b></td><td>Hit anything he can see or hear</td></tr>
+      <tr><td>+1</td><td>Sensory → <b>remote view</b></td><td>Cast through a camera feed or scrying</td></tr>
+      <tr><td>1</td><td><b>Advanced Duration</b></td><td>Scenes, days, weeks instead of turns</td></tr>
+      <tr><td>+1 · 1 Mana</td><td><b>Indefinite</b> (−10 dice)</td><td>Permanent effect</td></tr>
+      <tr><td>1</td><td><b>Advanced Scale</b></td><td>5+ subjects or a whole building</td></tr>
+      <tr><td>1</td><td><b>Advanced Potency</b></td><td>+2 to withstand Dispel</td></tr>
+      <tr><td>1</td><td><b>Swap the primary factor</b></td><td>Make the other factor free</td></tr>
+      <tr><td>+1 per spell over</td><td>Cast with <b>no free slot</b></td><td>Gnosis 1 = 1 active spell</td></tr>
+      <tr><td>varies</td><td>Spell's own Reach effects</td><td>Listed on each card in Rotes and Grimoire</td></tr>
+    </table></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><i class="sk">無</i>Free Reach for Renji</div>
+    <div class="tbl-wrap"><table class="freer">
+      <tr><th>Spell level</th><th style="color:var(--time)">Time 3</th><th style="color:var(--spirit)">Spirit 2</th><th style="color:var(--matter)">Matter 2</th><th>Any rote</th></tr>
+      <tr><td>●</td><td>3</td><td>2</td><td>2</td><td>5</td></tr>
+      <tr><td>●●</td><td>2</td><td>1</td><td>1</td><td>4</td></tr>
+      <tr><td>●●●</td><td>1</td><td>–</td><td>–</td><td>3</td></tr>
+    </table></div>
+    <p class="hint">Improvised and Praxis use the Arcanum columns. A typical combat cast (Instant + Sensory) needs 2.</p>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><i class="sk">逆</i>Paradox pool</div>
+    <div class="chiprow">
+      <span class="pchip bad">+1 per Reach over free</span>
+      <span class="pchip bad">+1 per earlier Paradox roll this scene</span>
+      <span class="pchip bad">+1 Sleepers see it</span>
+      <span class="pchip good">−2 katana as Yantra</span>
+      <span class="pchip good">−1 per Mana spent</span>
+    </div>
+    <p class="hint">Contain with Wisdom 7: each success cancels one Paradox success for 1 resistant bashing.</p>
+  </div>
+</section>
+
+
 <!-- ============ NIMBUS ============ -->
 <section class="panel" id="p-attain" role="tabpanel" aria-labelledby="tab-attain" hidden>
   <div class="sec">
@@ -970,8 +1098,8 @@ function showTab(name){
 }
 tabs.forEach(t=>t.addEventListener('click',()=>showTab(t.dataset.tab)));
 const hash=(location.hash||'').slice(1);
-if(!['spells','grim','merits','cast','attain','nimbus'].includes(S.tab))S.tab='spells';
-showTab(['spells','grim','merits','cast','attain','nimbus'].includes(hash)?hash:S.tab);
+if(!['spells','grim','merits','cast','scale','attain','nimbus'].includes(S.tab))S.tab='spells';
+showTab(['spells','grim','merits','cast','scale','attain','nimbus'].includes(hash)?hash:S.tab);
 
 /* ---------- attributes ---------- */
 function dotsEl(val,max,label,onSet){
@@ -989,7 +1117,7 @@ function renderArcana(){
     r.innerHTML='<span class="arc-name"><i class="sk">'+ARC_K[k]+'</i>'+k+'</span><span class="arc-dots">'+'●'.repeat(v)+'<i>'+'●'.repeat(5-v)+'</i></span>';
     const b=document.createElement('button');b.type='button';b.className='tag'+(ruling?' ruling':'');
     b.textContent=(ruling?'Ruling':'Common')+' · '+RANK[v];b.title='Tap to switch Ruling / Common';
-    b.addEventListener('click',()=>{S.ruling=ruling?S.ruling.filter(x=>x!==k):S.ruling.concat(k);save();renderArcana();renderGrim()});
+    b.addEventListener('click',()=>{S.ruling=ruling?S.ruling.filter(x=>x!==k):S.ruling.concat(k);save();renderArcana();renderGrim();renderScale()});
     r.appendChild(b);w.appendChild(r);
   });
   const inf=document.createElement('div');inf.className='arc-row';inf.style.setProperty('--c','var(--blood)');
@@ -1397,9 +1525,61 @@ document.querySelectorAll('[data-garc]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-glvl]').forEach(b=>b.addEventListener('click',()=>{GF.lvl=+b.dataset.glvl;renderGrim()}));
 (function(){const q=$('grim-q');if(!q)return;q.value=GF.q;q.addEventListener('input',()=>{GF.q=q.value;renderGrim()})})();
 
+/* ---------- tables tab: dice ladder ---------- */
+let SC={a:'3',m:'rote',p:'potency',mud:4,yan:0};
+try{const v=JSON.parse(localStorage.getItem('renji-scale'));if(v)SC=Object.assign(SC,v)}catch(e){}
+const SC_ARC={'3':['Time',3],'2s':['Spirit',2],'2m':['Matter',2]};
+const LADDERS=[
+ {k:'potency',name:'Potency',reach:0,steps:['1','2','3','4','5']},
+ {k:'duration',name:'Duration',reach:0,steps:['1 turn','2 turns','3 turns','5 turns','10 turns','20 turns']},
+ {k:'duration',name:'Duration · Advanced',reach:1,steps:['1 scene','1 day','1 week','1 month','1 year','Indefinite']},
+ {k:'scale',name:'Scale',reach:0,steps:['1 · Size 5','2 · Size 6','4 · Size 7','8 · Size 8','16 · Size 9']},
+ {k:'scale',name:'Scale · Advanced',reach:1,steps:['5 · Size 5','10 · Size 10','20 · Size 15','40 · Size 20','80 · Size 25','160 · Size 30']}
+];
+function renderScale(){
+  const box=$('sc-ladders');if(!box)return;
+  const [arcName,arc]=SC_ARC[SC.a];
+  const mud=SC.m==='rote'?Math.max(0,SC.mud|0):0,yan=Math.max(0,SC.yan|0);
+  const base=GNOSIS+arc+mud+yan;
+  const ruling=S.ruling.includes(arcName);
+  const freeR=SC.m==='rote'?'5 / 4 / 3':(arc>=3?'3 / 2 / 1':'2 / 1 / –');
+  const mana=(SC.m==='imp'&&!ruling)?' · <b class="g-cost">+1 Mana</b> ('+arcName+' isn\'t Ruling)':'';
+  $('sc-sum').innerHTML='<div class="sc-pool"><b>'+base+'</b><span>dice before factors</span></div>'+
+    '<div class="sc-detail">Gnosis 1 + '+arcName+' '+arc+(mud?' + Mudra '+mud:'')+(yan?' + Yantras '+yan:'')+
+    '<br>Free Reach for a ● / ●● / ●●● spell: <b>'+freeR+'</b>'+mana+
+    '<br>'+(SC.p==='potency'?'Potency':'Duration')+' is free up to step <b>'+arc+'</b>'+(SC.m==='praxis'?' · Exceptional on <b>3</b> successes':' · Exceptional on <b>5</b>')+'</div>';
+  box.innerHTML='';
+  LADDERS.forEach(L=>{
+    const isP=L.k===SC.p;
+    const row=document.createElement('div');row.className='ladder';
+    let cells='';
+    L.steps.forEach((st,i)=>{
+      let pen=2*Math.max(0,i-(isP?arc-1:0));
+      const indef=L.reach&&L.k==='duration'&&i===5;
+      const pool=base-pen;
+      const freeStep=isP&&i>0&&i<=arc-1;
+      const cls=freeStep?'free':pool>=1?'ok':pool>=-5?'chance':'imp';
+      cells+='<div class="rung '+cls+'"><span class="r-st">'+st+'</span><span class="r-pen">'+(pen?'−'+pen:(freeStep?'free':'0'))+'</span><span class="r-pool">'+(pool>=1?pool+' dice':pool>=-5?'chance die':'impossible')+'</span>'+(indef?'<span class="r-x">+1 Reach, 1 Mana</span>':'')+'</div>';
+    });
+    row.innerHTML='<div class="l-head"><span class="l-name">'+L.name+'</span>'+(L.reach?'<span class="l-reach">+1 Reach</span>':'')+(isP?'<span class="l-prim">primary</span>':'')+'</div><div class="rungs">'+cells+'</div>';
+    box.appendChild(row);
+  });
+  document.querySelectorAll('[data-sca]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sca===SC.a));
+  document.querySelectorAll('[data-scm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scm===SC.m));
+  document.querySelectorAll('[data-scp]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scp===SC.p));
+  $('sc-mud').disabled=SC.m!=='rote';
+  try{localStorage.setItem('renji-scale',JSON.stringify(SC))}catch(e){}
+}
+document.querySelectorAll('[data-sca]').forEach(b=>b.addEventListener('click',()=>{SC.a=b.dataset.sca;renderScale()}));
+document.querySelectorAll('[data-scm]').forEach(b=>b.addEventListener('click',()=>{SC.m=b.dataset.scm;renderScale()}));
+document.querySelectorAll('[data-scp]').forEach(b=>b.addEventListener('click',()=>{SC.p=b.dataset.scp;renderScale()}));
+(function(){const m=$('sc-mud'),y=$('sc-yan');if(!m)return;m.value=SC.mud;y.value=SC.yan;
+  m.addEventListener('input',()=>{SC.mud=Math.min(6,Math.max(0,parseInt(m.value,10)||0));renderScale()});
+  y.addEventListener('input',()=>{SC.yan=Math.min(5,Math.max(0,parseInt(y.value,10)||0));renderScale()})})();
+
 /* ---------- init ---------- */
 (function(){const t=document.querySelector('.tabbar');const set=()=>{if(t)document.documentElement.style.setProperty('--tabh',t.offsetHeight+'px')};set();addEventListener('resize',set)})();
-renderArcana();renderSkills();renderSpells();renderGrim();
+renderArcana();renderSkills();renderSpells();renderGrim();renderScale();
 })();
 </script>
 </body>
