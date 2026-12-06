@@ -92,6 +92,10 @@ main{max-width:860px;margin:0 auto;padding-block:22px 60px;padding-left:max(16px
 .note{font-size:14px;line-height:1.5;padding:9px 12px;border-left:2px solid var(--ink);background:rgba(44,36,32,.04)}
 .note.time{border-color:var(--time);background:var(--time-wash)}
 .note.blood{border-color:var(--blood);background:var(--blood-wash)}
+.note.exc{border-left:3px solid var(--shu);background:rgba(176,54,42,.06)}
+.note .exc-h{display:block;font-family:var(--f-display);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--shu);margin-bottom:4px}
+.exc-l{margin:6px 0 0;padding-left:20px}
+.exc-l li{margin:2px 0}
 .note b,.hint b{font-style:normal;color:var(--ink)}
 
 /* TRACKS */
@@ -538,6 +542,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .rung .r-pen{font-family:var(--f-mincho);font-weight:800;font-size:20px;line-height:1.1;color:var(--rc)}
 .rung .r-pool{font-size:12.5px;font-style:italic;color:var(--ink-soft)}
 .rung .r-x{font-size:11px;color:var(--shu)}
+.rung .r-area{font-size:11.5px;line-height:1.25;color:var(--ink-faint)}
 .rung.ok{--rc:var(--ink)}
 .rung.free{--rc:var(--ok);background:rgba(44,98,48,.07)}
 .rung.chance{--rc:var(--warn);background:rgba(164,90,18,.07)}
@@ -605,15 +610,35 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="sec">
     <div class="sec-h"><i class="sk">術</i>Rotes</div>
     <div id="spell-list" style="display:flex;flex-direction:column;gap:14px"></div>
-    <p class="hint">6 rote dots: Acceleration ●●● + Choose the Thread ●● + Coaxing the Spirits ●.</p>
+    <p class="hint">6 rote dots: Acceleration ●●● + Choose the Thread ●● + Coaxing the Spirits ●. Praxis (Gnosis 1 = one): Find the Balance.</p>
   </div>
 
   <div class="sec">
     <div class="sec-h"><i class="sk">型</i>Praxis</div>
-    <div class="empty-card">
-      <div class="t">Praxis · to be chosen</div>
-      <p>One Praxis per dot of Gnosis. Pool is Gnosis + Arcanum with no Mudra, but <b>3 successes is Exceptional</b> and it never pays the Common Arcanum Mana. Which spell is Renji at his core?</p>
-    </div>
+    <article class="spell ofuda" style="--c:var(--matter)">
+      <div class="strip" aria-hidden="true"><span class="v">均衡</span><span class="stamp">物</span></div>
+      <div class="o-body">
+        <div class="spell-top">
+          <div class="spell-title"><span class="spell-name">Find the Balance</span><span class="spell-arc">Matter ●●</span></div>
+          <div class="jp">均衡 · kinkō · balance</div>
+          <div class="pool-row"><div class="bigd"><span>6</span><small>DICE</small></div>
+            <div class="eq"><b>3</b> Gnosis + Matter · <b>+2</b> Runes on the katana · <b>+1</b> katana as Order Tool<br>
+            <b>1</b> free Reach · Duration primary: 1 day free with Advanced Duration</div></div>
+          <div class="tags"><span class="tag">Praxis</span><span class="tag">Ruling</span><span class="tag">Primary: Duration</span><span class="tag cost">1 Mana</span><span class="tag">p. 155</span></div>
+        </div>
+        <details class="fold"><summary>Rules &amp; the katana routine</summary><div class="fold-body">
+          <div class="book"><p>Rules summary (MtAw 2e p. 155): the mage perfects a tool's weight and balance, and its user gets <b>9-again</b> for the Duration, as long as balance matters for that tool. <b>+1 Reach:</b> 8-again instead.</p></div>
+          <div class="reach-list">
+            <div><b>The routine:</b> ritual cast (3 hours) before the job. The free Reach buys <b>8-again</b>, Permanence pays <b>1 Mana</b> for Advanced Duration, and the Praxis waives the Common Arcanum Mana. Result: <b>8-again katana for 1 day, 1 Mana, no Paradox.</b></div>
+            <div><b>Exceptional on 3</b> (about 32% with 6 dice): regain 1 Willpower and take <b>1 week</b> instead of 1 day, or the <b>Mana refund + 1</b>.</div>
+            <div><b>Runes:</b> engrave them where blows won't reach (habaki or the tang under the handle). If the runes are damaged the spell ends. Confirm placement with the ST.</div>
+            <div><b>No Concentration:</b> swinging the katana is a non-reflexive action and would end the spell.</div>
+            <div><b>Spell slot:</b> while it's active it fills his only control slot (Gnosis 1), so every other spell costs +1 Reach. The rote planners already count that.</div>
+            <div><b>Instant in a pinch:</b> katana only, 4 dice, and the Instant Reach goes over free (1 Paradox die, −2 from the katana, so a chance die).</div>
+          </div>
+        </div></details>
+      </div>
+    </article>
   </div>
 
 </section>
@@ -780,6 +805,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <section class="panel" id="p-cast" role="tabpanel" aria-labelledby="tab-cast" hidden>
   <div class="note">At Gnosis 1: <b>Ritual interval 3 hours</b> · <b>2 Yantras max</b> · <b>1 Paradox die per Reach over free</b> · <b>1 Mana per turn</b> · <b>1 spell control slot</b>.</div>
 
+  <div class="note exc" style="margin-top:12px"><b class="exc-h">Exceptional success · 5 successes, or 3 on a Praxis</b>
+    Always regain <b>1 Willpower</b>, then pick one:
+    <ul class="exc-l">
+      <li><b>+1 step</b> in the primary factor</li>
+      <li><b>+1 Reach</b> in the primary factor</li>
+      <li>A <b>Condition</b> that pays Arcane Beats when resolved (on Renji or the subject)</li>
+      <li><b>Refund all Mana</b> spent on the spell, <b>+1 Mana</b></li>
+      <li><b>Ignore Withstand</b>: the spell lands at full Potency</li>
+    </ul>
+  </div>
+
   <div class="sec">
     <div class="sec-h"><i class="sk">法</i>Step by step</div>
     <div>
@@ -820,13 +856,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
           </table>
           <p class="hint" style="margin-top:6px">Advanced Potency (1 Reach): same penalties, +2 to withstand Dispel.</p></div>
           <div class="tbl-wrap"><table>
-            <tr><th>Scale · Standard / Advanced</th><th>Dice</th></tr>
-            <tr><td>1 subject, Size 5 / 5 subjects, Size 5</td><td class="z">0</td></tr>
-            <tr><td>2, Size 6 / 10, Size 10</td><td class="m">−2</td></tr>
-            <tr><td>4, Size 7 / 20, Size 15</td><td class="m">−4</td></tr>
-            <tr><td>8, Size 8 / 40, Size 20</td><td class="h">−6</td></tr>
-            <tr><td>16, Size 9 / 80, Size 25</td><td class="h">−8</td></tr>
+            <tr><th>Standard Scale</th><th>Area</th><th>Dice</th></tr>
+            <tr><td>1 subject, Size 5</td><td>Arm's reach</td><td class="z">0</td></tr>
+            <tr><td>2, Size 6</td><td>Small room</td><td class="m">−2</td></tr>
+            <tr><td>4, Size 7</td><td>Large room</td><td class="m">−4</td></tr>
+            <tr><td>8, Size 8</td><td>Several rooms, one floor of a house</td><td class="h">−6</td></tr>
+            <tr><td>16, Size 9</td><td>Ballroom or small house</td><td class="h">−8</td></tr>
           </table></div>
+          <div class="tbl-wrap"><table>
+            <tr><th>Advanced Scale · 1 Reach</th><th>Area</th><th>Dice</th></tr>
+            <tr><td>5 subjects, Size 5</td><td>Large house or building</td><td class="z">0</td></tr>
+            <tr><td>10, Size 10</td><td>Small warehouse or parking lot</td><td class="m">−2</td></tr>
+            <tr><td>20, Size 15</td><td>Large warehouse or supermarket</td><td class="m">−4</td></tr>
+            <tr><td>40, Size 20</td><td>Small factory or shopping mall</td><td class="h">−6</td></tr>
+            <tr><td>80, Size 25</td><td>Large factory or city block</td><td class="h">−8</td></tr>
+            <tr><td>160, Size 30</td><td>Campus or small neighborhood</td><td class="h">−10</td></tr>
+          </table>
+          <p class="hint" style="margin-top:6px">Choose subjects <b>or</b> area when casting. Area hits everything inside it. Aimed spells must use area. Past 160: −2 more per ×2 subjects or +5 Size; area stops at a neighborhood.</p></div>
         </div>
       </div></div></div>
 
@@ -925,7 +971,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <tr><td>+1</td><td>Sensory → <b>remote view</b></td><td>Cast through a camera feed or scrying</td></tr>
       <tr><td>1</td><td><b>Advanced Duration</b></td><td>Scenes, days, weeks instead of turns</td></tr>
       <tr><td>+1 · 1 Mana</td><td><b>Indefinite</b> (−10 dice)</td><td>Permanent effect</td></tr>
-      <tr><td>1</td><td><b>Advanced Scale</b></td><td>5+ subjects or a whole building</td></tr>
+      <tr><td>1</td><td><b>Advanced Scale</b></td><td>5+ subjects, or a building up to a neighborhood</td></tr>
       <tr><td>1</td><td><b>Advanced Potency</b></td><td>+2 to withstand Dispel</td></tr>
       <tr><td>1</td><td><b>Swap the primary factor</b></td><td>Make the other factor free</td></tr>
       <tr><td>+1 per spell over</td><td>Cast with <b>no free slot</b></td><td>Gnosis 1 = 1 active spell</td></tr>
@@ -996,7 +1042,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
       <div class="folio" style="border-left:4px solid var(--matter)">
         <div class="spell-title"><span class="spell-name" style="font-size:16px">Permanence</span><span class="spell-arc" style="color:var(--matter)">Matter ●●</span></div>
-        <p style="font-size:15px;margin-top:6px">For a spell with Matter as its highest Arcanum, pay <b>1 Mana instead of a Reach</b> for Advanced Duration. Handy for Find the Balance cast as an improvised ritual on the katana.</p>
+        <p style="font-size:15px;margin-top:6px">For a spell with Matter as its highest Arcanum, pay <b>1 Mana instead of a Reach</b> for Advanced Duration. Handy for Find the Balance, his Praxis, cast as a ritual on the katana.</p>
       </div>
       <div class="folio" style="border-left:4px solid var(--time)">
         <div class="spell-title"><span class="spell-name" style="font-size:16px">Targeted Summoning</span><span class="spell-arc" style="color:var(--time)">Time ●●●</span></div>
@@ -1147,8 +1193,8 @@ function renderSkills(){
 /* ---------- spells ---------- */
 const STD_DUR=['1 turn','2 turns','3 turns','5 turns','10 turns','20 turns'];
 const ADV_DUR=['1 scene / hour','1 day','1 week','1 month','1 year','Indefinite'];
-const STD_SC=['1 subject · Size 5','2 subjects · Size 6','4 subjects · Size 7','8 subjects · Size 8','16 subjects · Size 9'];
-const ADV_SC=['5 subjects · Size 5','10 subjects · Size 10','20 subjects · Size 15','40 subjects · Size 20','80 subjects · Size 25'];
+const STD_SC=['1 subject · Size 5 · arm\'s reach','2 subjects · Size 6 · small room','4 subjects · Size 7 · large room','8 subjects · Size 8 · one floor','16 subjects · Size 9 · small house'];
+const ADV_SC=['5 subjects · Size 5 · building','10 subjects · Size 10 · parking lot','20 subjects · Size 15 · supermarket','40 subjects · Size 20 · mall','80 subjects · Size 25 · city block','160 subjects · Size 30 · neighborhood'];
 
 const SPELLS=[
  {id:'accel',name:'Acceleration',arc:'Time',req:3,practice:'Perfecting',primary:'potency',mana:1,
@@ -1473,8 +1519,8 @@ const GRIM=[
   s:'Choose a material. Its own nature can\'t hurt the subject: no bashing from it, lethal reduced by Potency, no help against aggravated. Only harm from what the stuff is (acid, radiation, chlorine), not from force like bullets or blades.',
   r:[[1,'Protect against one more material.'],[2,'Immune to its bashing and lethal; aggravated reduced by Potency.']],
   x:[['Forces',2,'Also ignore its extreme heat or cold: walk on lava, hold liquid nitrogen.']]},
- {n:'Find the Balance',a:'Matter',l:2,pr:'Ruling',pf:'Duration',sk:'Crafts, Persuasion, Science',p:155,
-  s:'Perfect a tool\'s weight and heft: its user gets 9-again for the Duration, if balance matters for it. Katana routine: improvised ritual before the job, 8-again with its 1 free Reach, Advanced Duration paid with Permanence (1 Mana). About 6 dice with katana + Concentration, 1 day free, 2 Mana total, no Paradox.',
+ {n:'Find the Balance',a:'Matter',l:2,pr:'Ruling',pf:'Duration',sk:'Crafts, Persuasion, Science',p:155,praxis:6,
+  s:'Perfect a tool\'s weight and heft: its user gets 9-again for the Duration, if balance matters for it. <b>Renji\'s Praxis.</b> Katana routine: ritual before the job, 8-again with its 1 free Reach, Advanced Duration paid with Permanence. 6 dice with Runes + katana, 1 day free, 1 Mana total (the Praxis waives the Common Mana), no Paradox. No Concentration: swinging the katana ends the spell.',
   r:[[1,'8-again instead.']]},
  {n:'Hidden Hoard',a:'Matter',l:2,pr:'Veiling',pf:'Duration',sk:'Larceny, Occult, Subterfuge',p:156,
   s:'An object becomes beneath notice. Mundane attempts to find it fail automatically; supernatural ones force a Clash of Wills.'},
@@ -1508,7 +1554,7 @@ function renderGrim(){
     el.innerHTML='<div class="strip" aria-hidden="true"><span class="v">'+ARC_K[sp.a]+'</span><span class="lv">'+'●'.repeat(sp.l)+'</span></div>'+
       '<div class="o-body"><div class="spell-top">'+
         '<div class="spell-title"><span class="spell-name">'+sp.n+'</span><span class="spell-arc">'+sp.a+' '+'●'.repeat(sp.l)+'</span></div>'+
-        '<div class="g-stats"><span><b>'+m.pool+'</b> dice</span><span><b>'+m.free+'</b> free Reach</span><span>'+pf+'</span><span class="'+(m.mana?'g-cost':'')+'">'+(m.mana?m.mana+' Mana':'no Mana')+'</span>'+(sp.rote?'<span class="g-rote">Rote: '+(GNOSIS+ARC[sp.a]+mudraDice(plan(sp.rote).skill))+' dice</span>':'')+'</div>'+
+        '<div class="g-stats"><span><b>'+m.pool+'</b> dice</span><span><b>'+m.free+'</b> free Reach</span><span>'+pf+'</span><span class="'+(m.mana?'g-cost':'')+'">'+(m.mana?m.mana+' Mana':'no Mana')+'</span>'+(sp.rote?'<span class="g-rote">Rote: '+(GNOSIS+ARC[sp.a]+mudraDice(plan(sp.rote).skill))+' dice</span>':'')+(sp.praxis?'<span class="g-rote">Praxis · exceptional on 3</span>':'')+'</div>'+
         '<p class="g-sum">'+sp.s+'</p>'+
         ((reach||adds)?'<div class="reach-list">'+reach+adds+'</div>':'')+
         '<div class="tags"><span class="tag">'+sp.pr+'</span><span class="tag">Primary: '+sp.pf+'</span>'+(sp.w?'<span class="tag">Withstand: '+sp.w+'</span>':'')+(sp.cost?'<span class="tag cost">Cost: '+sp.cost+' Mana</span>':'')+'<span class="tag">p. '+sp.p+'</span></div>'+
@@ -1532,8 +1578,8 @@ const LADDERS=[
  {k:'potency',name:'Potency',reach:0,steps:['1','2','3','4','5']},
  {k:'duration',name:'Duration',reach:0,steps:['1 turn','2 turns','3 turns','5 turns','10 turns','20 turns']},
  {k:'duration',name:'Duration · Advanced',reach:1,steps:['1 scene','1 day','1 week','1 month','1 year','Indefinite']},
- {k:'scale',name:'Scale',reach:0,steps:['1 · Size 5','2 · Size 6','4 · Size 7','8 · Size 8','16 · Size 9']},
- {k:'scale',name:'Scale · Advanced',reach:1,steps:['5 · Size 5','10 · Size 10','20 · Size 15','40 · Size 20','80 · Size 25','160 · Size 30']}
+ {k:'scale',name:'Scale',reach:0,steps:['1 · Size 5','2 · Size 6','4 · Size 7','8 · Size 8','16 · Size 9'],area:['Arm\'s reach','Small room','Large room','One floor','Small house']},
+ {k:'scale',name:'Scale · Advanced',reach:1,steps:['5 · Size 5','10 · Size 10','20 · Size 15','40 · Size 20','80 · Size 25','160 · Size 30'],area:['Building','Parking lot','Supermarket','Shopping mall','City block','Neighborhood']}
 ];
 function renderScale(){
   const box=$('sc-ladders');if(!box)return;
@@ -1558,7 +1604,7 @@ function renderScale(){
       const pool=base-pen;
       const freeStep=isP&&i>0&&i<=arc-1;
       const cls=freeStep?'free':pool>=1?'ok':pool>=-5?'chance':'imp';
-      cells+='<div class="rung '+cls+'"><span class="r-st">'+st+'</span><span class="r-pen">'+(pen?'−'+pen:(freeStep?'free':'0'))+'</span><span class="r-pool">'+(pool>=1?pool+' dice':pool>=-5?'chance die':'impossible')+'</span>'+(indef?'<span class="r-x">+1 Reach, 1 Mana</span>':'')+'</div>';
+      cells+='<div class="rung '+cls+'"><span class="r-st">'+st+'</span>'+(L.area?'<span class="r-area">'+L.area[i]+'</span>':'')+'<span class="r-pen">'+(pen?'−'+pen:(freeStep?'free':'0'))+'</span><span class="r-pool">'+(pool>=1?pool+' dice':pool>=-5?'chance die':'impossible')+'</span>'+(indef?'<span class="r-x">+1 Reach, 1 Mana</span>':'')+'</div>';
     });
     row.innerHTML='<div class="l-head"><span class="l-name">'+L.name+'</span>'+(L.reach?'<span class="l-reach">+1 Reach</span>':'')+(isP?'<span class="l-prim">primary</span>':'')+'</div><div class="rungs">'+cells+'</div>';
     box.appendChild(row);
