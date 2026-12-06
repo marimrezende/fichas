@@ -605,7 +605,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="sec">
     <div class="sec-h"><i class="sk">術</i>Rotes</div>
     <div id="spell-list" style="display:flex;flex-direction:column;gap:14px"></div>
-    <p class="hint">6 rote dots: Acceleration ●●● + Find the Balance ●● + Coaxing the Spirits ●.</p>
+    <p class="hint">6 rote dots: Acceleration ●●● + Choose the Thread ●● + Coaxing the Spirits ●.</p>
   </div>
 
   <div class="sec">
@@ -996,7 +996,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       </div>
       <div class="folio" style="border-left:4px solid var(--matter)">
         <div class="spell-title"><span class="spell-name" style="font-size:16px">Permanence</span><span class="spell-arc" style="color:var(--matter)">Matter ●●</span></div>
-        <p style="font-size:15px;margin-top:6px">For a spell with Matter as its highest Arcanum, pay <b>1 Mana instead of a Reach</b> for Advanced Duration. Saves Reach on Find the Balance; toggle it in that spell's planner.</p>
+        <p style="font-size:15px;margin-top:6px">For a spell with Matter as its highest Arcanum, pay <b>1 Mana instead of a Reach</b> for Advanced Duration. Handy for Find the Balance cast as an improvised ritual on the katana.</p>
       </div>
       <div class="folio" style="border-left:4px solid var(--time)">
         <div class="spell-title"><span class="spell-name" style="font-size:16px">Targeted Summoning</span><span class="spell-arc" style="color:var(--time)">Time ●●●</span></div>
@@ -1057,7 +1057,7 @@ const ARC_C={Time:'var(--time)',Spirit:'var(--spirit)',Matter:'var(--matter)'};
 const ARC_T={Time:'time',Spirit:'spirit',Matter:'matter'};
 const RANK=['','Initiate','Apprentice','Disciple','Adept','Master'];
 const ARC_K={Time:'時',Spirit:'霊',Matter:'物'};
-const SPELL_K={accel:['加速','kasoku · acceleration'],balance:['均衡','kinkō · balance'],coax:['招霊','shōrei · calling the spirit']};
+const SPELL_K={accel:['加速','kasoku · acceleration'],thread:['選択','sentaku · the choice'],coax:['招霊','shōrei · calling the spirit']};
 const ATTR_K={Mental:'知',Physical:'身',Social:'交'};
 const mudLabel=k=>{const d=(S.skills&&S.skills[k])||0;return k+' '+d+(d&&ORDER_SKILLS.includes(k)?', +1 Rote Skill':'')};
 const mudraDice=k=>{const d=(S.skills&&S.skills[k])||0;return d+(d&&ORDER_SKILLS.includes(k)?1:0)};
@@ -1158,13 +1158,12 @@ const SPELLS=[
   opts:[{id:'ext',label:'Extended actions: divide time per roll by Potency',reach:1,mana:0,short:'Faster extended actions'},
         {id:'dodge',label:'Dodges gain the rote quality',reach:1,mana:1,short:'Rote Dodges'}],
   effect:(p,c)=>{const sp=SPEED,df=DEF;return 'Speed ×'+c.pot+(sp?' = <b>'+sp*c.pot+'</b>':'')+' · always acts first · Dodge: (Defense + '+c.pot+') × 2'+(df?' = <b>'+(df+c.pot)*2+'</b>':'')+' · Defense works vs. firearms · lasts '+c.dur+'.'}},
- {id:'balance',name:'Find the Balance',arc:'Matter',req:2,practice:'Ruling',primary:'duration',mana:0,
-  skills:['Crafts','Persuasion','Science'],
-  def:{time:'ritual',dur:'a1',o:{eight:true}},
-  book:['Those initiated into the Stygian Mysteries know that understanding a tool is only the first step toward perfecting it. By subtly manipulating the density and purity of a tool, the mage improves its balance and heft. The tool grants its user the 9-Again quality for the Duration of the spell, so long as it\'s a tool that can benefit from balance or weight distribution.'],
-  opts:[{id:'eight',label:'The tool grants 8-again instead',reach:1,mana:0,short:'8-again'}],
-  extra:['<b>Tip:</b> cast it on the katana as a ritual before the job. Advanced Duration + 8-again fits in the free Reach, and with Matter as primary-factor Arcanum, <b>1 day</b> costs no dice.','<b>Permanence</b> (Matter ●● Attainment): pay 1 Mana instead of the Reach for Advanced Duration.'],
-  effect:(p,c)=>{const kat=STR+SK('Weaponry')+(SK('Weaponry')?2:0);return 'Katana grants <b>'+(p.o.eight?'8-again':'9-again')+'</b> for '+c.dur+': '+kat+' dice'+(p.o.eight?', rerolling every 8, 9 and 10':', rerolling 9s and 10s')+'. Takes the spell slot while it lasts.'}},
+ {id:'thread',name:'Choose the Thread',arc:'Time',req:2,practice:'Ruling',primary:'potency',mana:0,
+  skills:['Occult','Science','Subterfuge'],withstand:'Resolve',
+  book:['Rules summary (MtAw 2e p. 187): the mage glimpses the subject\'s possible futures and steers toward the best one. The subject rolls their next mundane roll twice, and the mage\'s player picks which result takes effect. Unwilling subjects Withstand with Resolve.'],
+  opts:[{id:'spell',label:'Also works on spellcasting rolls and supernatural powers',reach:2,mana:0,short:'Spellcasting too'}],
+  extra:['<b>Tip:</b> cast it on himself right before the katana strike (9 dice): roll the attack twice and keep the better one. On himself there is no Withstand.'],
+  effect:(p,c)=>'The subject\'s <b>next '+(p.o.spell?'roll, including spellcasting and supernatural powers,':'mundane roll')+'</b> is rolled <b>twice</b>; you choose which result counts. Lasts until that roll or '+c.dur+'. Unwilling subjects reduce Potency '+c.pot+' by their Resolve.'},
  {id:'coax',name:'Coaxing the Spirits',arc:'Spirit',req:1,practice:'Compelling',primary:'potency',mana:0,
   skills:['Politics','Athletics','Expression'],withstand:'Composure or Rank',
   book:['Though most spirits are but slumbering motes that have no will or sapience, the mage may coax them to brief activity in accordance with their natures. She may compel the spirit (or its physical representation) to take a single instant action in accordance with its nature. A frightened animal might attack or flee, a car might start up, or a cliff face might start a small avalanche. The spell is Withstood by the Rank of the spirit coaxed or the Composure of a living representation, whichever is higher.'],
@@ -1326,7 +1325,7 @@ function renderSpells(){
           '<b>'+freeR+'</b> free Reach · '+(sp.primary==='potency'?'Potency '+a+' free':STD_DUR[a-1]+' or '+ADV_DUR[a-1]+' free')+'</div></div>'+
         '<div class="tags"><span class="tag">Rote</span><span class="tag">'+sp.practice+'</span><span class="tag">Primary: '+(sp.primary==='potency'?'Potency':'Duration')+'</span>'+(sp.mana?'<span class="tag cost">'+sp.mana+' Mana</span>':'')+(sp.withstand?'<span class="tag">Withstand: '+sp.withstand+'</span>':'')+'</div>'+
       '</div>'+
-      '<details class="fold"><summary>Book text &amp; Reach effects</summary><div class="fold-body"><div class="book">'+sp.book.map(t=>'<p>'+t+'</p>').join('')+'</div>'+
+      '<details class="fold"><summary>Rules &amp; Reach effects</summary><div class="fold-body"><div class="book">'+sp.book.map(t=>'<p>'+t+'</p>').join('')+'</div>'+
         ((sp.opts.length||sp.extra)?'<div class="reach-list">'+sp.opts.map(o=>'<div><b>+'+o.reach+' Reach'+(o.mana?', '+o.mana+' Mana':'')+':</b> '+o.label+'.</div>').join('')+(sp.extra||[]).map(t=>'<div>'+t+'</div>').join('')+'</div>':'')+
       '</div></details>'+
       '<details class="fold planner"'+(S.openPlan===sp.id?' open':'')+'><summary>Plan this cast</summary><div class="fold-body">'+plannerHTML(sp)+'</div></details>'+
@@ -1384,7 +1383,7 @@ const GRIM=[
   s:'Watch the subject\'s past in real time from a moment you choose, for the spell\'s Duration. You lose Defense and cannot act while watching. Time ●● lets you look into the distant past of changed subjects, Withstood by temporal sympathy.',
   r:[[1,'Scrub the vision like a video: pause, rewind, speed up.'],[1,'Stay aware of your surroundings and keep your Defense.']]},
  // TIME ••
- {n:'Choose the Thread',a:'Time',l:2,pr:'Ruling',pf:'Potency',w:'Resolve',sk:'Occult, Science, Subterfuge',p:187,
+ {n:'Choose the Thread',a:'Time',l:2,pr:'Ruling',pf:'Potency',w:'Resolve',sk:'Occult, Science, Subterfuge',p:187,rote:'thread',
   s:'The subject rolls their next mundane roll twice, and you pick which result counts.',
   r:[[2,'Also works on spellcasting rolls and supernatural powers.']]},
  {n:'Constant Presence',a:'Time',l:2,pr:'Shielding',pf:'Duration',sk:'Occult, Persuasion, Survival',p:187,
@@ -1474,8 +1473,8 @@ const GRIM=[
   s:'Choose a material. Its own nature can\'t hurt the subject: no bashing from it, lethal reduced by Potency, no help against aggravated. Only harm from what the stuff is (acid, radiation, chlorine), not from force like bullets or blades.',
   r:[[1,'Protect against one more material.'],[2,'Immune to its bashing and lethal; aggravated reduced by Potency.']],
   x:[['Forces',2,'Also ignore its extreme heat or cold: walk on lava, hold liquid nitrogen.']]},
- {n:'Find the Balance',a:'Matter',l:2,pr:'Ruling',pf:'Duration',sk:'Crafts, Persuasion, Science',p:155,rote:'balance',
-  s:'Perfect a tool\'s weight and heft: its user gets 9-again for the Duration, if balance matters for it.',
+ {n:'Find the Balance',a:'Matter',l:2,pr:'Ruling',pf:'Duration',sk:'Crafts, Persuasion, Science',p:155,
+  s:'Perfect a tool\'s weight and heft: its user gets 9-again for the Duration, if balance matters for it. Katana routine: improvised ritual before the job, 8-again with its 1 free Reach, Advanced Duration paid with Permanence (1 Mana). About 6 dice with katana + Concentration, 1 day free, 2 Mana total, no Paradox.',
   r:[[1,'8-again instead.']]},
  {n:'Hidden Hoard',a:'Matter',l:2,pr:'Veiling',pf:'Duration',sk:'Larceny, Occult, Subterfuge',p:156,
   s:'An object becomes beneath notice. Mundane attempts to find it fail automatically; supernatural ones force a Clash of Wills.'},
